@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COLD · 吴冬燕 | 工业设计个人作品集</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js 主库与 Worker 脚本直接内联加载（彻底解决本地 file:// 双击打开时的跨域拦截问题） -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"></script>
+  <!-- 字体：Inter + 衬线展示体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', '"Songti SC"', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 极简滚动条与打印样式 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f4f4f5; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-zinc-900 font-sans antialiased selection:bg-zinc-900 selection:text-white">
+
+  <!-- ======================================================================
+       顶部 PDF 一键导入提示条（支持导入《作品集1.pdf》直接显示真实 KeyShot 图）
+       ====================================================================== -->
+  <div id="pdf-banner" class="no-print bg-zinc-900 text-zinc-100 border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        <span id="pdf-status-text" class="text-zinc-300 font-light tracking-wide">
+          页面打开会自动加载同目录的 portfolio.pdf，无需手动导入；加载完成后可点击任意作品查看效果图
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white text-zinc-900 hover:bg-zinc-200 rounded-md font-medium tracking-wider cursor-pointer transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>一键导入作品集 PDF</span>
+          <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" class="hidden" />
+        </label>
+        <button id="pdf-raw-btn" onclick="openRawPdfModal()" class="hidden px-3 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-medium rounded-md transition-colors">
+          原版 PDF 直览
+        </button>
+        <button id="pdf-reset-btn" onclick="resetPdfImages()" class="hidden px-2.5 py-1.5 border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 rounded-md transition-colors">
+          恢复默认
+        </button>
+      </div>
+    </div>
+    <!-- 解析进度条 -->
+    <div id="pdf-progress-wrap" class="hidden h-1 w-full bg-zinc-800">
+      <div id="pdf-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       极简画册页眉导航 (Editorial Top Bar)
+       ====================================================================== -->
+  <header class="no-print sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#home" class="flex items-baseline gap-3 group">
+        <span class="font-serif text-xl tracking-[0.35em] text-zinc-900">COLD</span>
+        <span class="hidden sm:inline font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase">/ Industrial Design</span>
+      </a>
+
+      <!-- 桌面导航 -->
+      <nav class="hidden md:flex items-center gap-10 text-xs tracking-[0.18em] text-zinc-500">
+        <a href="#home" class="hover:text-zinc-900 transition-colors uppercase">Portfolio</a>
+        <a href="#works" class="hover:text-zinc-900 transition-colors uppercase">Content</a>
+        <button onclick="openGallery(0)" class="inline-flex items-center gap-1.5 text-zinc-900 font-medium hover:opacity-70 transition-opacity">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>产品效果图</span>
+        </button>
+      </nav>
+
+      <!-- 右侧操作 -->
+      <div class="hidden md:flex items-center gap-5 text-xs">
+        <button onclick="copyText('1196404583@qq.com', '邮箱')" class="px-4 py-1.5 border border-zinc-900 rounded-md text-zinc-900 hover:bg-zinc-900 hover:text-white transition-colors tracking-widest text-[11px] uppercase">
+          Contact
+        </button>
+      </div>
+
+      <!-- 移动端菜单按钮 -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-zinc-700 hover:bg-zinc-100 rounded-md" aria-label="打开菜单">
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- 移动端下拉菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 bg-white px-5 py-4 space-y-1">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2.5 text-xs tracking-[0.2em] uppercase text-zinc-700 border-b border-zinc-100">Portfolio / 欢迎页</a>
+      <a href="#works" onclick="toggleMobileMenu()" class="block py-2.5 text-xs tracking-[0.2em] uppercase text-zinc-700 border-b border-zinc-100">Content / 作品集 (12)</a>
+      <button onclick="toggleMobileMenu(); openGallery(0)" class="block w-full text-left py-2.5 text-xs tracking-[0.2em] text-zinc-900 font-medium border-b border-zinc-100">Renderings / 直达产品效果图画廊</button>
+      <div class="pt-3">
+        <button onclick="copyText('1196404583@qq.com', '邮箱')" class="w-full py-2.5 text-xs tracking-widest uppercase text-white bg-zinc-900 rounded-md">复制联系邮箱</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         板块一：欢迎页 / 画册封面 (Portfolio Cover)
+         ==================================================================== -->
+    <section id="home" class="relative bg-[#F7F7F5] border-b border-zinc-200/80">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-12 sm:pt-20 sm:pb-16">
+        <!-- 顶部画册索引行 -->
+        <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.25em] text-zinc-400 uppercase pb-6 border-b border-zinc-200/90">
+          <span>Industrial Design</span>
+          <span>2 0 1 9 — 2 0 2 4</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center py-10 sm:py-14">
+          <!-- 左侧：封面排版 -->
+          <div class="lg:col-span-5 space-y-7">
+            <div class="space-y-4">
+              <p class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal tracking-[0.12em] text-zinc-900 leading-none">
+                Portfolio
+              </p>
+              <div class="flex items-center gap-4 pt-1">
+                <span class="w-10 h-px bg-zinc-900"></span>
+                <span class="font-mono text-xs tracking-[0.2em] text-zinc-500 uppercase">
+                  Cold / Product design selection
+                </span>
+              </div>
+              <h1 class="text-xl sm:text-2xl font-light tracking-[0.16em] text-zinc-800 pt-2">
+                吴冬燕产品设计选集
+              </h1>
+            </div>
+
+            <p class="text-sm text-zinc-600 font-light leading-7 max-w-lg">
+              用严谨的逻辑与温柔的审美，打磨触手可及的日常器物。专注消费电子外设、数码快充与生活家电的造型创新及 CMF 工艺落地。
+            </p>
+
+            <!-- 快捷入口 -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="openGallery(heroState.idx)" class="inline-flex items-center gap-2 px-6 py-3 bg-zinc-900 text-white rounded-md text-xs tracking-[0.18em] hover:bg-zinc-700 transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                直接看产品效果图
+              </button>
+              <a href="#works" class="inline-flex items-center gap-1.5 px-6 py-3 border border-zinc-300 bg-white rounded-md text-zinc-800 text-xs tracking-[0.18em] hover:border-zinc-900 transition-colors">
+                浏览全部作品
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+
+            <!-- 履历核心数据 -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-zinc-200/90 max-w-md">
+              <div>
+                <p class="font-serif text-3xl font-light text-zinc-900">5+</p>
+                <p class="text-[11px] text-zinc-500 mt-1 tracking-wider font-light">年工业设计经验</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-light text-zinc-900">10+</p>
+                <p class="text-[11px] text-zinc-500 mt-1 tracking-wider font-light">知名服务品牌</p>
+              </div>
+              <div>
+                <p class="font-serif text-3xl font-light text-zinc-900">12</p>
+                <p class="text-[11px] text-zinc-500 mt-1 tracking-wider font-light">精选代表作品</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中间：个人形象（随版式自适应裁切） -->
+          <div class="lg:col-span-3">
+            <div class="relative aspect-[4/5] rounded-lg overflow-hidden border border-zinc-200/80 bg-[#E9EEF1]">
+              <img src="images/profile.jpg" alt="吴冬燕" class="absolute inset-0 w-full h-full object-cover object-center" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-900/45 via-zinc-900/10 to-transparent pointer-events-none"></div>
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-[9px] font-mono tracking-[0.22em] text-zinc-800 bg-white/70 backdrop-blur-sm px-2 py-1 rounded uppercase">
+                <span>SHENZHEN · CN</span>
+                <span>ID · 5+ YRS</span>
+              </div>
+              <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                <span class="font-serif text-2xl tracking-[0.2em] text-white leading-none">COLD</span>
+                <span class="text-[10px] tracking-wider text-white/90">Hi, I'm Cold</span>
+              </div>
+            </div>
+            <p class="mt-3 text-[11px] tracking-[0.15em] text-zinc-500">吴冬燕 · 工业设计师</p>
+          </div>
+
+          <!-- 右侧：首屏直览交互展台（动态渲染） -->
+          <div class="lg:col-span-4">
+            <div id="hero-showcase" class="bg-white p-4 sm:p-5 border border-zinc-200/90 rounded-lg space-y-4 shadow-sm">
+              <!-- 由 JS 渲染 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 封面底部画册落款 -->
+        <div class="flex items-center justify-between pt-6 border-t border-zinc-200/80 font-mono text-[10px] tracking-[0.35em] text-zinc-400 uppercase">
+          <span>H I , &nbsp; I ' M &nbsp; C O L D</span>
+          <span>C O L D · D E S I G N</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         板块二：作品直览与四列目录 (WORKS)
+         ==================================================================== -->
+    <section id="works" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+      <!-- 标题 + 分类筛选 + 视图切换 -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-200 mb-12">
+        <div>
+          <p class="font-mono text-xs tracking-[0.35em] text-zinc-400 uppercase mb-2">
+            D I S P L A Y &nbsp; R E N D E R I N G S
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-light tracking-[0.12em] text-zinc-900">
+            产品作品直览
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-6">
+          <!-- 分类按钮 -->
+          <div id="category-tabs" class="flex flex-wrap gap-5 text-xs tracking-[0.12em]">
+            <!-- 由 JS 渲染 -->
+          </div>
+
+          <!-- 视图切换：大图直览 / 四列目录 -->
+          <div class="inline-flex items-center border border-zinc-200 rounded-md overflow-hidden text-[11px] tracking-wider">
+            <button id="btn-layout-showcase" onclick="setWorksLayout('showcase')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-white transition-colors">
+              大图直览
+            </button>
+            <button id="btn-layout-grid" onclick="setWorksLayout('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-zinc-500 hover:text-zinc-900 transition-colors">
+              四列目录
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 作品展示容器 -->
+      <div id="works-container">
+        <!-- 由 JS 渲染 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       页脚 (Closing Spread — THANK YOU / DESIGN — COLD)
+       ====================================================================== -->
+  <footer class="bg-white border-t border-zinc-200/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+      <div class="space-y-3">
+        <p class="font-serif text-3xl sm:text-4xl tracking-[0.22em] text-zinc-900 font-light">THANK YOU</p>
+        <div class="flex items-center gap-3 font-mono text-[11px] tracking-[0.3em] text-zinc-400 uppercase">
+          <span>DESIGN</span>
+          <span class="w-6 h-px bg-zinc-300"></span>
+          <span>COLD</span>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 text-xs font-mono text-zinc-600">
+        <button onclick="copyText('13413689347', '手机号')" class="hover:text-zinc-900 transition-colors text-left">Tel / 13413689347</button>
+        <button onclick="copyText('1196404583@qq.com', '邮箱')" class="hover:text-zinc-900 transition-colors text-left">Mail / 1196404583@qq.com</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       全屏产品效果图画廊弹窗 (Lightbox)
+       ====================================================================== -->
+  <div id="gallery-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/95 backdrop-blur-md flex flex-col text-white" onclick="closeGallery()">
+    <div id="gallery-inner" class="flex flex-col w-full h-full" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- ======================================================================
+       完整项目案例详情弹窗 (Case Study Modal)
+       ====================================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" onclick="closeDetailModal()">
+    <div id="detail-inner" class="relative w-full max-w-5xl bg-white border border-zinc-200 rounded-lg shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <!-- ======================================================================
+       原版 PDF 内嵌直览弹窗（离线可用，直接浏览完整 69 页作品集）
+       ====================================================================== -->
+  <div id="raw-pdf-modal" class="hidden fixed inset-0 z-50 bg-zinc-950/90 backdrop-blur-sm flex flex-col text-white" onclick="closeRawPdfModal()">
+    <div class="flex items-center justify-between px-6 py-3.5 border-b border-zinc-800 bg-zinc-950" onclick="event.stopPropagation()">
+      <span class="font-mono text-xs tracking-[0.2em] text-zinc-300">PORTFOLIO PDF · 原版高清作品集直览</span>
+      <button onclick="closeRawPdfModal()" class="px-3 py-1.5 hover:bg-zinc-800 rounded text-zinc-300 hover:text-white text-sm">关闭 ✕</button>
+    </div>
+    <div class="flex-1 w-full bg-zinc-900" onclick="event.stopPropagation()">
+      <iframe id="raw-pdf-frame" class="w-full h-full border-0" title="作品集 PDF 原版预览"></iframe>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       底部轻量提示 (Toast)
+       ====================================================================== -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-5 py-2.5 bg-zinc-900 text-white rounded-md text-xs tracking-wider shadow-xl"></div>
+
+  <script>
+    // ========================================================================
+    // 1. 作品集完整数据与《作品集1.pdf》精准页码映射
+    // ========================================================================
+    const CATEGORIES = [
+      { id: 'all', label: '全部作品' },
+      { id: 'peripherals', label: '键鼠外设' },
+      { id: 'power', label: '数码快充' },
+      { id: 'appliances', label: '生活家电' },
+      { id: 'lifestyle', label: '智能与母婴' }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'mikit-set',
+        index: '01',
+        title: 'M01 & R80 轻音键鼠套装',
+        enTitle: 'MIKIT M01 Mouse & R80 Low-Profile Keyboard',
+        brand: 'MIKIT™ 觅己',
+        category: 'peripherals',
+        categoryLabel: '键鼠外设',
+        year: '2024',
+        role: '外观深化 / CMF 与量产跟进',
+        targetUser: '95后年轻女性，注重桌面颜值与精致轻办公体验',
+        pdfPages: [6, 7, 8, 9, 10, 11],
+        summary: '以“通透感、精致感、时尚感”为核心情绪板，打造适配小手人群的半透磨砂轻音鼠标与 80 配列矮轴三模机械键盘。',
+        designStrategy: [
+          'M01 鼠标采用双层半透磨砂装饰后盖与磁吸拆卸结构，内置 2.4G 接收器与五号电池仓，搭配亲肤硅胶滚轮与轻音微动。',
+          'R80 键盘采用紧凑 80 配列矮轴方案，配备全键热插拔、独立金属音量旋钮、氛围灯带与两段式脚撑，兼容 Win/Mac 双系统。',
+          '深度参与生产落地：全流程跟进 Pantone 色卡对色（PQ-5155C / PQ-677C / PQ-538C / PQ-291C）、热升华工艺与硅胶滚轮手感调试。'
+        ],
+        specs: ['80 配列矮轴 / 三模连接', '半透磨砂后盖 / 磁吸快拆', 'RGB 背光 / 独立金属旋钮'],
+        colors: [
+          { name: '雾海冰蓝', hex: '#A8CBE8', accent: '#79A8D6', pantone: 'PQ-291C' },
+          { name: '甜茶樱粉', hex: '#F2C6D0', accent: '#E397AA', pantone: 'PQ-677C' },
+          { name: '紫藤粉雾', hex: '#CFC4E3', accent: '#A695C7', pantone: 'PQ-5155C' },
+          { name: '白月橙曦', hex: '#F5DFC9', accent: '#E89B63', pantone: 'PQ-538C' }
+        ]
+      },
+      {
+        id: 'mikit-retro',
+        index: '02',
+        title: '复古趣味交互矮轴键盘',
+        enTitle: 'MIKIT Retro Tactile Keyboard',
+        brand: 'MIKIT™ 觅己',
+        category: 'peripherals',
+        categoryLabel: '键鼠外设',
+        year: '2024',
+        role: '工业设计 / 交互与 CMF 策略',
+        targetUser: '追求个性桌面美学、悦己经济的年轻职场人群',
+        pdfPages: [16, 17, 18],
+        summary: '从经典老爷车与复古家电中提炼色彩与机械操作符号，将情感共鸣与趣味机械交互融入 80 配列无线键盘。',
+        designStrategy: [
+          '创新右侧功能区交互：配备标志性木质圆球拨杆（三模切换）与双纹理质感旋钮（独立调节音量与背光亮度），让日常操作充满解压仪式感。',
+          '围绕“认知力 Form — 体验感 Experience — 精致感 Product Line”三维策略，在同质化键盘市场中建立高辨识度品牌 PI。',
+          '柔和复古薄荷绿与奶油白撞色，搭配圆润双阶梯边框与金属电镀细节，兼顾办公室、居家与第三空间携带。'
+        ],
+        specs: ['80 配列 / 矮轴三模', '木球拨杆模式切换', '双独立电镀旋钮'],
+        colors: [
+          { name: '复古薄荷绿', hex: '#B9D3C2', accent: '#C67D43', pantone: 'MINT-01' },
+          { name: '奶油燕麦白', hex: '#EBE4D5', accent: '#8C7A6B', pantone: 'CREAM-02' }
+        ]
+      },
+      {
+        id: 'ugreen-keyboard',
+        index: '03',
+        title: 'MUSIC TIME 屏显客制化键盘',
+        enTitle: 'UGREEN Custom Mechanical Keyboard',
+        brand: 'UGREEN 绿联',
+        category: 'peripherals',
+        categoryLabel: '键鼠外设',
+        year: '2024',
+        role: '高级工业设计师',
+        targetUser: '对轴体声音、DIY 客制化与怀旧情怀有高要求的发烧友',
+        pdfPages: [29, 30, 31, 32],
+        summary: '以复古磁带随身听与博朗工业音响为灵感，打造的 A98 配列 Gasket 静音结构模块化客制化机械键盘。',
+        designStrategy: [
+          '“音乐，最治愈人心”——将经典磁带机视觉语言转化为右侧交互模块：内嵌自定义 TFT 屏显、精密滚花铝合金音量大滚轮与防尘装饰件。',
+          '配备极具机械手感的双系统（Win/Mac）及三模滑动推杆，并巧妙隐藏 2.4G 磁吸收纳舱与金属铭牌。',
+          '支持全键热插拔、Gasket 静音消音棉结构与航插线连接，实现听觉、触觉与视觉的三重治愈体验。'
+        ],
+        specs: ['A98 配列 / Gasket 结构', '自定义屏显 + 金属滚轮', '模块化滑动开关'],
+        colors: [
+          { name: '复古米灰', hex: '#E4DEC9', accent: '#9BA0A6', pantone: 'RETRO-BEIGE' },
+          { name: '机能军绿', hex: '#889B87', accent: '#3F4740', pantone: 'TACTICAL-OLIVE' }
+        ]
+      },
+      {
+        id: 'ugreen-cassette',
+        index: '04',
+        title: 'CD354 磁带机 65W 氮化镓充电头',
+        enTitle: 'UGREEN Cassette 65W GaN Charger',
+        brand: 'UGREEN 绿联',
+        category: 'power',
+        categoryLabel: '数码快充',
+        year: '2024',
+        role: '高级工业设计师',
+        targetUser: '喜爱复古潮玩与桌搭文化的年轻数码消费者',
+        pdfPages: [34, 35, 33],
+        summary: '“是情怀，亦是浪漫”——将 80/90 年代经典卡带随身听浓缩于 65W 氮化镓快充方盒之中。',
+        designStrategy: [
+          '打破传统充电头冰冷的工具属性，正面打造透明卡带视窗与“YOU NEED SOME POWER / MEGA BASS”怀旧丝印细节。',
+          '底部融入复古扬声器微孔阵列，侧面点缀圆环 65W 功率标识，插上双色定制充电线宛如为随身听插入磁带与耳机。',
+          '紧凑型高功率密度堆叠，支持双 USB-C + USB-A 三口盲插 65W 快充，兼顾桌面摆件观赏性与差旅便携性。'
+        ],
+        specs: ['65W GaN 氮化镓三口快充', '复古卡带透明视窗', '多配色插头趣味搭配'],
+        colors: [
+          { name: '暖白鎏金', hex: '#F3EFE6', accent: '#DF9B49', pantone: 'WARM-GOLD' },
+          { name: '复古丹红', hex: '#F1ECE2', accent: '#D65A4F', pantone: 'RETRO-RED' }
+        ]
+      },
+      {
+        id: 'ugreen-ice',
+        index: '05',
+        title: 'ICE 冰块 65W 氮化镓充电头',
+        enTitle: 'UGREEN ICE 65W GaN Charger',
+        brand: 'UGREEN 绿联',
+        category: 'power',
+        categoryLabel: '数码快充',
+        year: '2024',
+        role: '高级工业设计师',
+        targetUser: '偏爱极简通透质感与清冷科技美学的数码用户',
+        pdfPages: [36, 37, 38],
+        summary: '以晶莹剔透的冰块为造型意象，通过双层注塑透明外壳与雾面内核，呈现清凉悬浮的视觉奇观。',
+        designStrategy: [
+          '外层采用高透光 PC 材质精准倒角，内层包裹柔和冰蓝雾面主体，光线穿过外壳产生类似天然冰块的折射光晕。',
+          '将“65W”功率数字转化为大尺度立体浮雕嵌入内壳表面，克制而富有张力，极大提升货架与桌面识别度。',
+          '温润的视觉降温体验巧妙对冲高功率快充的“发热”心理联想，实现感官与功能的绝妙平衡。'
+        ],
+        specs: ['双层透明注塑工艺', '65W 立体浮雕标识', '极简几何冰块形态'],
+        colors: [
+          { name: '晶透冰蓝', hex: '#D6E4F0', accent: '#7D9EC0', pantone: 'ICE-BLUE' },
+          { name: '极光凝霜', hex: '#E6ECEF', accent: '#94A3B8', pantone: 'FROST-WHITE' }
+        ]
+      },
+      {
+        id: 's2608-pendant',
+        index: '06',
+        title: 'MLOVE 便携挂饰小音箱',
+        enTitle: 'MLOVE Pendant Portable Speaker',
+        brand: 'MLOVE',
+        category: 'lifestyle',
+        categoryLabel: '潮玩生活',
+        year: '2026',
+        role: '外观设计 / CMF 与结构落地',
+        targetUser: '喜欢随身佩戴、愿意为配饰与个性化买单的年轻用户，通勤 / 出街 / 旅行场景',
+        pdfPages: [],
+        summary: '把便携音箱做成可以佩戴的配饰：掌心体积搭配挂绳与金属挂扣，可挂包、挂裤链随身携带；前面板磁吸可拆卸，用户能按心情与穿搭替换不同图案面板，让一台设备拥有多种外观。',
+        designStrategy: [
+          '以“配饰化”反推体量：机身压到掌心尺度，顶部设挂绳孔并配金属挂扣，兼顾悬挂稳定与握持手感，弱化“电子设备”的工具感。',
+          '磁吸可换面板作为核心交互：面板与机身磁吸对位，免工具拆换，用户可按心情替换花卉、流体渐变等不同风格面板，形成产品个性延展与二次消费点。',
+          'CMF 与图案体系化：机身用明快撞色塑料件搭配织物网布发声面，面板统一为一套可延展的丝印图案语言，支持多配色、多主题成系列迭代。'
+        ],
+        specs: ['掌心便携 / 挂绳 + 金属挂扣', '磁吸拆卸可换面板', '织物网布发声面 / 撞色 CMF'],
+        colors: [
+          { name: '柠檬黄 · 蓝绳', hex: '#F2C14E', accent: '#4A7BB7', pantone: 'MLOVE-YB' },
+          { name: '奶油白 · 花色面', hex: '#F6E3A1', accent: '#6C7BD1', pantone: 'MLOVE-CREAM' },
+          { name: '冰川蓝 · 流体面', hex: '#BFD8DE', accent: '#E08A4E', pantone: 'MLOVE-BLUE' }
+        ]
+      },
+      {
+        id: 'memory-picker',
+        index: '07',
+        title: 'MEMORY PICKER 复古视频音箱系列',
+        enTitle: 'MEMORY PICKER — POKET / CLASSIC',
+        brand: 'MEMORY PICKER',
+        category: 'appliances',
+        categoryLabel: '生活家电',
+        year: '2025',
+        role: '外观设计 / 交互与 CMF 落地',
+        targetUser: '偏爱复古数码美学、重视桌面情绪价值的年轻用户',
+        pdfPages: [],
+        summary: '以复古录像机与点唱机为原型的系列化视频音箱：掀盖屏幕 + 复古麦克风 + 实体按键，把“点歌”的仪式感带回桌面。POKET 掌上翻盖款与 CLASSIC 桌面款共用一套家族化设计语言。',
+        designStrategy: [
+          '系列化尺寸策略：同一套圆角机身、顶部掀盖与圆形发声网语言，衍生出 POKET 掌上款与 CLASSIC 桌面款，小尺寸负责随身与近场聆听，大一号负责桌面主位。',
+          '复古交互移植：掀盖内是像素动画屏幕，外配独立麦克风、黄色主按键与红色十字键，把老式随身听和游戏手柄的操作记忆搬进音箱。',
+          'CMF 克制统一：奶油白哑光机身 + 米色织物网罩，红色只在按键与标志处点缀，弱化科技感、强化“旧物新品”的温度感。'
+        ],
+        specs: ['双尺寸系列 / POKET · CLASSIC', '掀盖屏幕 + 复古麦克风交互', '奶油白哑光 / 织物网罩 CMF'],
+        colors: [
+          { name: '奶油白', hex: '#EFE7DA', accent: '#C8342B', pantone: 'MP-CREAM' },
+          { name: '燕麦米', hex: '#E3D6C2', accent: '#B85B3E', pantone: 'MP-OAT' },
+          { name: '暗夜黑', hex: '#2F2F2F', accent: '#C8342B', pantone: 'MP-BLACK' }
+        ]
+      },
+      {
+        id: 'supor-blender',
+        index: '08',
+        title: '柱状极简创新破壁机',
+        enTitle: 'SUPOR Concentric Circles Blender',
+        brand: 'SUPOR 苏泊尔',
+        category: 'appliances',
+        categoryLabel: '生活家电',
+        year: '2024',
+        role: '工业设计师',
+        targetUser: '25–35 岁年轻家庭，现代简约一字/L型紧凑厨房',
+        pdfPages: [53, 59, 60, 58],
+        summary: '“双圆碰撞，穿梭时空”——以建筑感双圆柱相交几何与旋转开盖结构，重构传统笨重破壁机的空间与使用体验。',
+        designStrategy: [
+          '深入洞察狭小厨房痛点：传统破壁机底座笨重、玻璃热杯过重难提拉清洗、噪音大且难以收纳。',
+          '创新采用“左侧金属旋转立柱 + 主体玻璃杯”的双圆穿插形态，上盖可沿立柱平滑旋转开启，单手即可轻松取放杯体。',
+          '隐藏式 LED 触控屏与极简纯白/银灰阳极氧化质感融为一体，弱化厨房工具感，契合现代极简家居美学。'
+        ],
+        specs: ['双圆穿插极简架构', '旋转轴平滑开盖结构', '低噪紧凑 / 易拆洗设计'],
+        colors: [
+          { name: '冰川银白', hex: '#EAEFF4', accent: '#9EB3C8', pantone: 'GLACIER-WHITE' },
+          { name: '雾凇灰蓝', hex: '#CFDCEB', accent: '#6B8AB0', pantone: 'MIST-BLUE' }
+        ]
+      },
+      {
+        id: 'opple-lamp',
+        index: '09',
+        title: '拥抱式儿童教育护眼台灯',
+        enTitle: 'OPPLE Companion Education Lamp',
+        brand: 'OPPLE 欧普照明',
+        category: 'appliances',
+        categoryLabel: '生活家电',
+        year: '2024',
+        role: '工业设计师',
+        targetUser: '6–17 岁学龄儿童及注重科学陪伴的家长',
+        pdfPages: [42, 43, 44, 45],
+        summary: '以“拥抱与呵护”为造型故事，打造集双翼护眼照明、AI 绘本点读摄像头与平板支架于一体的智能学习伙伴。',
+        designStrategy: [
+          '灯头提取“张开双臂拥抱”的柔和弧线，左右双翼扩展均匀照明范围，颈部隐蔽嵌入 AI 摄像头支持绘本指读与远程作业辅导。',
+          '灯杆正面首创“类鼠标滚轮”阻尼旋钮：直接滑动无级调光，轻按即可切换色温调节模式，直观易懂、极具童趣。',
+          '底座设计微倾软胶按键与防滑凹槽，可稳固支撑手机或平板电脑，多角度适配在线网课与教辅 App 学习场景。'
+        ],
+        specs: ['拥抱式双翼广域护眼', '内置 AI 点读摄像头', '滚轮调光 / 底座平板支架'],
+        colors: [
+          { name: '暖阳鹅黄', hex: '#F6D776', accent: '#E2B43B', pantone: 'SUN-YELLOW' },
+          { name: '薄荷桃粉', hex: '#B4DFD3', accent: '#E8B8A8', pantone: 'MINT-PEACH' },
+          { name: '纯净象牙白', hex: '#F2F2EE', accent: '#A8B0B5', pantone: 'PURE-WHITE' }
+        ]
+      },
+      {
+        id: 'kaibo-iron',
+        index: '10',
+        title: '可收纳把手 MINI 手持电熨斗',
+        enTitle: 'KAIBO Mini Rotatable Electric Iron',
+        brand: 'KAIBO',
+        category: 'appliances',
+        categoryLabel: '生活家电',
+        year: '2024',
+        role: '工业设计师',
+        targetUser: '95后女性，注重衣物精致打理与差旅收纳体验',
+        pdfPages: [51, 52, 50],
+        summary: '针对竞品平烫握感差、把手难展开的痛点，创新“按压弹起 + 旋转收纳”把手机构，融合复古轻奢美学。',
+        designStrategy: [
+          '解构使用前、中、后全链路行为痛点：通过顶部一键按压弹起并 90°/180° 旋转锁定，在“平烫模式”、“挂烫模式”与“极简收纳态”间无缝切换。',
+          '机身采用圆润复古烤漆曲面，搭配玫瑰金/电镀铬饰条、前侧清晰可视水位窗及防烫隔热底座，兼顾安全与高级感。',
+          '双美人尖不锈钢大烫板设计，轻松深入衣领与纽扣缝隙，一键蒸汽调档让精致熨烫毫不费力。'
+        ],
+        specs: ['按压弹起旋转把手', '平烫 / 挂烫双模人机优化', '可视水位窗 + 隔热托架'],
+        colors: [
+          { name: '清雅抹茶绿', hex: '#B7CEAD', accent: '#79996F', pantone: 'MATCHA-GREEN' },
+          { name: '柔光珍珠白', hex: '#F2EFEA', accent: '#C8A78E', pantone: 'PEARL-WHITE' },
+          { name: '轻奢蜜桃粉', hex: '#F0DFD3', accent: '#CFA084', pantone: 'BLUSH-GOLD' }
+        ]
+      },
+      {
+        id: 'tiseed-monitor',
+        index: '11',
+        title: '宇航员 AI 婴儿监视仪',
+        enTitle: 'TISEED Astronaut AI Baby Monitor',
+        brand: 'TISEED',
+        category: 'lifestyle',
+        categoryLabel: '智能与母婴',
+        year: '2024',
+        role: '工业设计师',
+        targetUser: '欧美市场年轻父母、注重品质与育儿安全的新生代家庭',
+        pdfPages: [61, 62, 63],
+        summary: '“每个孩子都有一个当宇航员的梦想”——以圆润亲和的宇航员头盔造型与模块化多场景支架，温暖守护宝宝成长。',
+        designStrategy: [
+          '摒弃传统安防摄像头的冰冷监视感，用纯白亮面头盔与深邃曲面面罩塑造憨态可掬的宇航员形象，侧面点缀“VOLUME 04”趣味耳廓旋钮。',
+          '研发模块化伸缩夹持支架系统，支持旋转卡扣与快速夹紧，轻松适配墙壁挂装、婴儿床护栏夹持与桌面摆放三大育儿场景。',
+          '全机身大圆角无锐边安全处理，符合欧美母婴家居审美与严苛人机标准。'
+        ],
+        specs: ['宇航员情感化仿生造型', '墙面/婴儿床/桌面三栖支架', '欧美母婴安全圆润曲面'],
+        colors: [
+          { name: '太空星辰白', hex: '#F4F5F7', accent: '#27292E', pantone: 'SPACE-WHITE' }
+        ]
+      },
+      {
+        id: 'asd-thermos',
+        index: '12',
+        title: '亲子礼盒套系保温杯',
+        enTitle: 'ASD Parent-Child Thermos Set',
+        brand: 'ASD 爱仕达',
+        category: 'lifestyle',
+        categoryLabel: '智能与母婴',
+        year: '2024',
+        role: '工业设计师',
+        targetUser: '28–38 岁年轻父母与 3–6 岁儿童三口之家',
+        pdfPages: [64, 65],
+        summary: '围绕“礼盒 · 惊喜 · 亲情保温”理念，为三口之家打造的室内外无缝衔接亲子保温杯套系。',
+        designStrategy: [
+          '差异化人机杯盖设计：针对儿童与母亲的高频单手饮水习惯配置一键弹盖结构，为父亲配置简约稳重的旋盖结构。',
+          '统一柔和的几何瓶身比例与温润触感漆面，通过色彩梯度与专属丝印建立紧密的家庭情感联结。',
+          '定制仪式感礼盒包装，精准切入家庭自用与节庆礼品双场景。'
+        ],
+        specs: ['一家三口差异化杯盖', '温润亲肤防滑漆面', '家庭礼盒套系化视觉'],
+        colors: [
+          { name: '暖家庭套系', hex: '#E8D5C4', accent: '#9DB8B5', pantone: 'FAMILY-WARM' }
+        ]
+      }
+    ];
+
+    // 应用全局状态
+    let selectedCategory = 'all';
+    let worksLayout = 'showcase'; // 'showcase' | 'grid'
+    const heroState = { idx: 0, colorIdx: 0, pageIdx: 0 };
+    const cardColorMap = {}; // projectId -> colorIdx
+    const cardPageMap = {};  // projectId -> pdfPageArrayIdx
+    const pdfImagesMap = {}; // projectId -> [dataUrl, ...]
+    const customSingleImages = {}; // projectId -> [objectUrl, ...]
+
+    // 内置作品图（从作品集 PDF 预先导出的真实效果图，随文件夹一起部署，打开网页即可直接显示）
+    const LOCAL_IMAGES = {
+      'mikit-set': ['images/mikit-set-1.jpg','images/mikit-set-2.jpg','images/mikit-set-3.jpg','images/mikit-set-4.jpg','images/mikit-set-5.jpg','images/mikit-set-6.jpg'],
+      'mikit-retro': ['images/mikit-retro-1.jpg','images/mikit-retro-2.jpg','images/mikit-retro-3.jpg'],
+      'ugreen-keyboard': ['images/ugreen-keyboard-1.jpg','images/ugreen-keyboard-2.jpg','images/ugreen-keyboard-3.jpg','images/ugreen-keyboard-4.jpg'],
+      'ugreen-cassette': ['images/ugreen-cassette-1.jpg','images/ugreen-cassette-2.jpg','images/ugreen-cassette-3.jpg'],
+      'ugreen-ice': ['images/ugreen-ice-1.jpg','images/ugreen-ice-2.jpg','images/ugreen-ice-3.jpg'],
+      'supor-blender': ['images/supor-blender-1.jpg','images/supor-blender-2.jpg','images/supor-blender-3.jpg','images/supor-blender-4.jpg'],
+      'opple-lamp': ['images/opple-lamp-1.jpg','images/opple-lamp-2.jpg','images/opple-lamp-3.jpg','images/opple-lamp-4.jpg'],
+      'kaibo-iron': ['images/kaibo-iron-1.jpg','images/kaibo-iron-2.jpg','images/kaibo-iron-3.jpg'],
+      'tiseed-monitor': ['images/tiseed-monitor-1.jpg','images/tiseed-monitor-2.jpg','images/tiseed-monitor-3.jpg'],
+      'asd-thermos': ['images/asd-thermos-1.jpg','images/asd-thermos-2.jpg'],
+      's2608-pendant': ['images/s2608-1.jpg','images/s2608-2.jpg','images/s2608-3.jpg','images/s2608-4.jpg','images/s2608-5.jpg','images/s2608-6.jpg'],
+      'memory-picker': ['images/retro-2.jpg','images/retro-3.jpg','images/retro-4.jpg','images/retro-5.jpg','images/retro-6.jpg','images/retro-7.jpg','images/retro-8.jpg','images/retro-9.jpg','images/retro-10.jpg','images/retro-11.jpg']
+    };
+    let rawPdfBlobUrl = null;
+    let galleryState = { open: false, projIdx: 0, colorIdx: 0, pageIdx: 0 };
+    let detailState = { open: false, projIdx: 0, colorIdx: 0, pageIdx: 0 };
+
+    // ========================================================================
+    // 2. 工业设计矢量产品图（导入 PDF 前的精美视觉兜底，支持 CMF 实时变色）
+    // ========================================================================
+    function getProductSvg(projectId, colorHex, accentHex) {
+      const c = colorHex || '#DCE6F2';
+      const a = accentHex || '#64748B';
+      const uid = projectId + '-' + c.replace('#', '');
+
+      switch (projectId) {
+        case 'mikit-set':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="${c}" stop-opacity="0.3"/></linearGradient>
+                <linearGradient id="sh-${uid}" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="55%" stop-color="${c}" stop-opacity="0.85"/><stop offset="100%" stop-color="${a}" stop-opacity="0.7"/></linearGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <line x1="0" y1="215" x2="400" y2="215" stroke="#CBD5E1" stroke-opacity="0.45"/>
+              <g transform="translate(24, 98) rotate(-14)">
+                <rect x="0" y="0" width="215" height="122" rx="18" fill="#FFFFFF" fill-opacity="0.6" stroke="#FFFFFF" stroke-width="2.5"/>
+                <rect x="5" y="5" width="205" height="112" rx="14" fill="${c}" fill-opacity="0.32" stroke="${a}" stroke-opacity="0.35"/>
+                <circle cx="188" cy="26" r="14" fill="#FFFFFF" fill-opacity="0.9" stroke="${a}" stroke-width="1.5"/>
+                <circle cx="188" cy="26" r="9" fill="${c}" fill-opacity="0.6" stroke="#FFFFFF"/>
+                ${[0,1,2,3].map(r => [0,1,2,3,4,5].map(col => (r===0 && col===5) ? '' : `<rect x="${16+col*28}" y="${16+r*24}" width="${r===3&&col===2?52:23}" height="19" rx="5" fill="#FFFFFF" fill-opacity="0.85" stroke="${a}" stroke-opacity="0.28"/>`).join('')).join('')}
+              </g>
+              <g transform="translate(238, 108)">
+                <rect x="0" y="0" width="122" height="74" rx="37" fill="url(#sh-${uid})" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M0 37 L54 37" stroke="${a}" stroke-opacity="0.35" stroke-width="1.2"/>
+                <path d="M52 2 C58 24, 58 50, 52 72" fill="none" stroke="${a}" stroke-opacity="0.3" stroke-width="1.2"/>
+                <rect x="18" y="31" width="22" height="12" rx="6" fill="${a}"/>
+                <ellipse cx="86" cy="37" rx="30" ry="25" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="1.5"/>
+                <ellipse cx="88" cy="37" rx="22" ry="18" fill="${c}" fill-opacity="0.55"/>
+                <rect x="34" y="68" width="14" height="5" rx="2.5" fill="${a}"/>
+                <rect x="51" y="68" width="14" height="5" rx="2.5" fill="${a}"/>
+              </g>
+            </svg>`;
+        case 'mikit-retro':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs><linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F3EE"/><stop offset="100%" stop-color="${c}" stop-opacity="0.35"/></linearGradient></defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <g transform="translate(50, 56) rotate(-8)">
+                <rect x="0" y="14" width="305" height="162" rx="22" fill="#E8E1D1" stroke="#D5CCBA" stroke-width="2"/>
+                <rect x="6" y="8" width="293" height="154" rx="18" fill="${c}" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5"/>
+                <rect x="215" y="162" width="10" height="14" fill="${a}"/>
+                <rect x="228" y="162" width="6" height="14" fill="#5D8A72"/>
+                <rect x="16" y="18" width="194" height="134" rx="10" fill="#9EBBA8" fill-opacity="0.45"/>
+                ${[0,1,2,3].map(r => [0,1,2,3,4].map(col => `<rect x="${22+col*36}" y="${24+r*30}" width="${col===4?34:31}" height="25" rx="6" fill="#F7F3E6" stroke="#DDD5C2" stroke-width="1.5"/>`).join('')).join('')}
+                <rect x="234" y="28" width="42" height="12" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+                <line x1="258" y1="34" x2="268" y2="20" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="270" cy="18" r="10.5" fill="${a}"/>
+                <circle cx="267" cy="15" r="3" fill="#FFFFFF" fill-opacity="0.45"/>
+                ${[74, 114].map(cy => `<circle cx="255" cy="${cy}" r="16" fill="#EBE5D5" stroke="#C8C0AE" stroke-width="2" stroke-dasharray="3 2"/><circle cx="255" cy="${cy}" r="10.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2"/>`).join('')}
+                <rect x="236" y="142" width="14" height="3.5" rx="1.75" fill="#7C5338"/>
+                <rect x="254" y="142" width="14" height="3.5" rx="1.75" fill="#7C5338"/>
+              </g>
+            </svg>`;
+        case 'ugreen-keyboard':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ECECE8"/><stop offset="100%" stop-color="#D8D6CE"/></linearGradient>
+                <linearGradient id="ml-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="45%" stop-color="#CBD5E1"/><stop offset="100%" stop-color="#64748B"/></linearGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <g transform="translate(42, 54)">
+                <rect x="0" y="0" width="316" height="172" rx="10" fill="${c}" stroke="#C7BFA8" stroke-width="2"/>
+                <rect x="6" y="156" width="304" height="12" rx="4" fill="#B8AF96" fill-opacity="0.6"/>
+                ${[0,1,2,3].map(r => [0,1,2,3,4].map(col => `<rect x="${14+col*36}" y="${16+r*32}" width="31" height="27" rx="5" fill="#F5F0DF" stroke="#D3CBB4" stroke-width="1.5"/>`).join('')).join('')}
+                <rect x="210" y="14" width="90" height="28" rx="6" fill="url(#ml-${uid})" stroke="#94A3B8" stroke-width="1.2"/>
+                <rect x="212" y="52" width="40" height="14" rx="3" fill="#CFC7B2"/><rect x="216" y="54" width="14" height="10" rx="2" fill="#F8F5EC"/>
+                <rect x="260" y="52" width="40" height="14" rx="3" fill="#CFC7B2"/><rect x="274" y="54" width="14" height="10" rx="2" fill="#F8F5EC"/>
+                <rect x="210" y="76" width="90" height="58" rx="4" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+                <text x="218" y="92" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="monospace">MUSIC TIME</text>
+                <text x="218" y="106" fill="#A1A1AA" font-size="8" font-family="monospace">2012 · LIVE</text>
+                <circle cx="282" cy="116" r="10" fill="none" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="282" cy="116" r="3" fill="#FFFFFF"/>
+                <rect x="210" y="140" width="64" height="12" rx="2" fill="#94A3B8"/>
+                <text x="220" y="149" fill="#1E293B" font-size="8" font-weight="700" letter-spacing="1">UGREEN</text>
+              </g>
+            </svg>`;
+        case 'ugreen-cassette':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <rect width="400" height="280" fill="#F6F2EA"/>
+              <rect x="65" y="218" width="270" height="34" rx="14" fill="#FFFFFF" stroke="#E5E0D5" stroke-width="2"/>
+              <g transform="translate(154, 24)">
+                <rect x="4" y="0" width="22" height="58" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/><rect x="4" y="26" width="22" height="32" rx="4" fill="${a}"/><rect x="0" y="54" width="30" height="8" rx="2" fill="${a}"/>
+                <rect x="52" y="0" width="22" height="58" rx="6" fill="#FFFFFF" stroke="#E2DDD2"/><rect x="52" y="26" width="22" height="32" rx="4" fill="${a}"/><rect x="48" y="54" width="30" height="8" rx="2" fill="${a}"/>
+              </g>
+              <g transform="translate(122, 82)">
+                <rect x="0" y="0" width="156" height="142" rx="16" fill="${c}" stroke="#DDD6C7" stroke-width="2"/>
+                <text x="16" y="21" fill="#52525B" font-size="9" font-weight="700" letter-spacing="1">UGREEN</text>
+                <rect x="14" y="28" width="128" height="68" rx="8" fill="none" stroke="${a}" stroke-width="1.5"/>
+                <rect x="20" y="34" width="116" height="56" rx="5" fill="#D6D3CD" stroke="#B8B3AA"/>
+                <text x="36" y="47" fill="#57534E" font-size="6.5" font-family="monospace">YOU NEED SOME POWER</text>
+                <rect x="42" y="53" width="72" height="22" rx="11" fill="#A8A29E"/>
+                <circle cx="54" cy="64" r="7.5" fill="#F5F3EE" stroke="#78716C" stroke-width="1.5"/>
+                <circle cx="102" cy="64" r="7.5" fill="#F5F3EE" stroke="#78716C" stroke-width="1.5"/>
+                <circle cx="122" cy="117" r="15" fill="none" stroke="${a}" stroke-width="1.5"/>
+                <text x="122" y="120" text-anchor="middle" fill="${a}" font-size="10" font-weight="700">65W</text>
+              </g>
+            </svg>`;
+        case 'ugreen-ice':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#DCE6F2"/><stop offset="100%" stop-color="#B8CAE0"/></linearGradient>
+                <linearGradient id="ic-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="${c}"/><stop offset="100%" stop-color="${a}" stop-opacity="0.4"/></linearGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <g transform="translate(84, 138) rotate(-22)">
+                <rect x="0" y="0" width="96" height="96" rx="12" fill="#FFFFFF" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="2.5"/>
+                <rect x="11" y="11" width="74" height="74" rx="16" fill="url(#ic-${uid})" stroke="#FFFFFF"/>
+                <text x="18" y="30" fill="#475569" font-size="8" font-weight="700">UGREEN</text>
+                <text x="20" y="75" fill="#FFFFFF" fill-opacity="0.88" font-size="28" font-weight="800">65</text>
+              </g>
+              <g transform="translate(216, 134)">
+                <rect x="0" y="0" width="108" height="102" rx="12" fill="#FFFFFF" fill-opacity="0.32" stroke="#FFFFFF" stroke-width="2.5"/>
+                <rect x="12" y="12" width="84" height="78" rx="16" fill="url(#ic-${uid})" stroke="#FFFFFF"/>
+                <text x="22" y="32" fill="#475569" font-size="8.5" font-weight="700">UGREEN</text>
+                <text x="36" y="80" fill="#FFFFFF" fill-opacity="0.9" font-size="30" font-weight="800">65</text>
+              </g>
+              <g transform="translate(216, 28)">
+                <rect x="0" y="0" width="108" height="100" rx="12" fill="#FFFFFF" fill-opacity="0.38" stroke="#FFFFFF" stroke-width="2.5"/>
+                <rect x="12" y="12" width="84" height="76" rx="16" fill="url(#ic-${uid})" stroke="#FFFFFF"/>
+                <text x="22" y="32" fill="#475569" font-size="8.5" font-weight="700">UGREEN</text>
+                <text x="22" y="78" fill="#FFFFFF" fill-opacity="0.92" font-size="30" font-weight="800">65W</text>
+              </g>
+            </svg>`;
+        case 'supor-blender':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E4ECF4"/><stop offset="100%" stop-color="#CFDCEB"/></linearGradient>
+                <linearGradient id="al-${uid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#CBD5E1"/><stop offset="45%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#94A3B8"/></linearGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <ellipse cx="200" cy="242" rx="95" ry="18" fill="#FFFFFF" fill-opacity="0.7"/>
+              <g transform="translate(132, 24)">
+                <rect x="14" y="6" width="22" height="206" rx="11" fill="url(#al-${uid})" stroke="#CBD5E1"/>
+                <rect x="28" y="4" width="96" height="42" rx="14" fill="${c}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="76" y="29" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700" letter-spacing="1.5">SUPOR</text>
+                <rect x="38" y="48" width="76" height="106" rx="8" fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-width="2"/>
+                <line x1="76" y1="54" x2="76" y2="140" stroke="#64748B" stroke-width="2"/>
+                <path d="M56 138 L76 130 L96 138" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M114 60 L134 60 Q142 60 142 68 L142 132 Q142 140 134 140 L114 140" fill="none" stroke="${c}" stroke-width="9" stroke-linejoin="round"/>
+                <rect x="28" y="156" width="96" height="60" rx="14" fill="${c}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <rect x="44" y="168" width="64" height="36" rx="6" fill="#CBD5E1" fill-opacity="0.55"/>
+                <text x="76" y="185" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="monospace" font-weight="700">88:88</text>
+              </g>
+            </svg>`;
+        case 'opple-lamp':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <rect width="400" height="280" fill="#F5F1E9"/>
+              <g transform="translate(80, 26)">
+                <path d="M12 36 Q120 8 228 36 Q236 44 224 52 Q120 26 16 52 Q4 44 12 36 Z" fill="${c}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <path d="M22 46 Q120 24 218 46" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <rect x="104" y="40" width="32" height="26" rx="10" fill="${c}"/>
+                <circle cx="120" cy="52" r="4.5" fill="#1E293B"/>
+                <circle cx="121.5" cy="50.5" r="1.2" fill="#FFFFFF"/>
+                <path d="M100 66 Q120 62 140 66 L146 212 L94 212 Z" fill="#FFFFFF" stroke="#E5E5E0" stroke-width="1.5"/>
+                <rect x="111" y="82" width="18" height="8" rx="4" fill="${a}"/>
+                <ellipse cx="120" cy="216" rx="52" ry="15" fill="#FFFFFF" stroke="#E2E2DC" stroke-width="1.5"/>
+                <rect x="86" y="206" width="68" height="12" rx="6" fill="${c}" fill-opacity="0.85"/>
+                <rect x="70" y="138" width="96" height="68" rx="7" fill="#1E293B" stroke="#CBD5E1" stroke-width="2" transform="rotate(4, 118, 172)"/>
+                <rect x="75" y="143" width="86" height="58" rx="4" fill="#334155" transform="rotate(4, 118, 172)"/>
+              </g>
+            </svg>`;
+        case 'kaibo-iron':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F7F3"/><stop offset="100%" stop-color="${c}" stop-opacity="0.38"/></linearGradient>
+                <linearGradient id="bd-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="35%" stop-color="${c}"/><stop offset="100%" stop-color="${a}" stop-opacity="0.85"/></linearGradient>
+              </defs>
+              <rect width="400" height="280" fill="url(#bg-${uid})"/>
+              <g transform="translate(88, 52)">
+                <rect x="6" y="152" width="212" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                <path d="M18 148 Q112 162 206 148 L216 140 L8 140 Z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.2"/>
+                <path d="M28 140 L38 74 Q42 52 72 52 L152 52 Q182 52 186 74 L196 140 Z" fill="url(#bd-${uid})" stroke="#FFFFFF" stroke-width="2"/>
+                <path d="M56 54 L168 54" stroke="#D4A373" stroke-width="3" stroke-linecap="round"/>
+                <rect x="64" y="34" width="18" height="22" rx="4" fill="#E5D3C0"/>
+                <rect x="48" y="14" width="136" height="28" rx="14" fill="${c}" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="72" cy="16" r="10" fill="#FFFFFF" stroke="#D4A373" stroke-width="2"/>
+                <ellipse cx="102" cy="17" rx="8" ry="3.5" fill="#D4A373"/>
+                <ellipse cx="122" cy="17" rx="8" ry="3.5" fill="#D4A373"/>
+                <rect x="176" y="84" width="7" height="42" rx="3.5" fill="#E2E8F0" stroke="#94A3B8"/>
+                <rect x="177.5" y="102" width="4" height="22" rx="2" fill="#93C5FD"/>
+                <rect x="92" y="110" width="40" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.85" stroke="#94A3B8"/>
+                <text x="112" y="120" text-anchor="middle" fill="#475569" font-size="8" font-weight="700" letter-spacing="1">KAIBO</text>
+              </g>
+            </svg>`;
+        case 'tiseed-monitor':
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <defs>
+                <radialGradient id="vs-${uid}" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#475569"/><stop offset="55%" stop-color="#18181B"/><stop offset="100%" stop-color="#09090B"/></radialGradient>
+              </defs>
+              <rect width="400" height="280" fill="#EDF1F5"/>
+              <g transform="translate(124, 24)">
+                <path d="M22 178 Q76 164 130 178 L138 220 Q76 232 14 220 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+                <path d="M18 194 Q76 204 134 194" fill="none" stroke="#94A3B8" stroke-width="1.2"/>
+                <text x="76" y="212" text-anchor="middle" fill="#64748B" font-size="8" font-weight="700" letter-spacing="2">TISEED</text>
+                <circle cx="76" cy="102" r="76" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                <rect x="136" y="82" width="22" height="40" rx="10" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+                <text x="147" y="106" text-anchor="middle" fill="#64748B" font-size="9" font-weight="700">04</text>
+                <circle cx="68" cy="102" r="56" fill="url(#vs-${uid})" stroke="#CBD5E1" stroke-width="3"/>
+                <path d="M36 74 Q52 58 76 62" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="66" cy="102" r="22" fill="#27272A" stroke="#52525B" stroke-width="2"/>
+                <circle cx="66" cy="102" r="12" fill="#09090B"/>
+                <circle cx="62" cy="98" r="3.5" fill="#FFFFFF" fill-opacity="0.6"/>
+              </g>
+            </svg>`;
+        case 'asd-thermos':
+        default:
+          return `
+            <svg viewBox="0 0 400 280" class="w-full h-full select-none">
+              <rect width="400" height="280" fill="#F5EFE8"/>
+              <ellipse cx="200" cy="236" rx="132" ry="16" fill="#E4D7CA" fill-opacity="0.55"/>
+              <g transform="translate(96, 46)">
+                <rect x="0" y="34" width="56" height="148" rx="14" fill="#64748B"/>
+                <rect x="2" y="0" width="52" height="36" rx="10" fill="#475569"/>
+                <text x="28" y="114" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.8" font-size="8" letter-spacing="1.5">ASD</text>
+              </g>
+              <g transform="translate(174, 72)">
+                <rect x="0" y="30" width="52" height="126" rx="14" fill="#E2B8A8"/>
+                <rect x="2" y="0" width="48" height="32" rx="10" fill="#D49E8A"/>
+                <circle cx="26" cy="18" r="5" fill="#FFFFFF" fill-opacity="0.85"/>
+                <text x="26" y="98" text-anchor="middle" fill="#FFFFFF" font-size="8" letter-spacing="1.5">ASD</text>
+              </g>
+              <g transform="translate(248, 108)">
+                <rect x="0" y="28" width="54" height="92" rx="18" fill="#A5C4BD"/>
+                <rect x="4" y="0" width="46" height="30" rx="12" fill="#84ABA2"/>
+                <circle cx="27" cy="16" r="5" fill="#F6D776"/>
+                <path d="M18 0 Q27 -14 36 0" fill="none" stroke="#84ABA2" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="27" y="80" text-anchor="middle" fill="#FFFFFF" font-size="8" letter-spacing="1.5">KIDS</text>
+              </g>
+            </svg>`;
+      }
+    }
+
+    // 获取某个项目当前的图片列表（优先顺序：手动导入图集 > PDF 解析多页图）
+    function getProjectImageList(projectId) {
+      if (customSingleImages[projectId] && customSingleImages[projectId].length > 0) {
+        return { list: customSingleImages[projectId], badge: 'IMG' };
+      }
+      if (pdfImagesMap[projectId] && pdfImagesMap[projectId].length > 0) {
+        return { list: pdfImagesMap[projectId], badge: 'PDF PAGE' };
+      }
+      if (LOCAL_IMAGES[projectId] && LOCAL_IMAGES[projectId].length > 0) {
+        return { list: LOCAL_IMAGES[projectId], badge: 'PAGE' };
+      }
+      return null;
+    }
+
+    // 获取某个项目当前应该展示的视觉 HTML（优先顺序：手动导入图集 > PDF 解析多页图 > 矢量预览图）
+    function renderVisualHtml(project, colorIdx, pageIdx, contextKey) {
+      const imgData = getProjectImageList(project.id);
+      if (imgData) {
+        const pages = imgData.list;
+        const safeIdx = ((pageIdx || 0) % pages.length + pages.length) % pages.length;
+        const isThumb = contextKey === 'thumb';
+        return `
+          <div class="relative w-full h-full bg-[#F7F7F5] flex items-center justify-center group">
+            <img src="${pages[safeIdx]}" alt="${project.title}" class="w-full h-full object-contain" />
+            ${(!isThumb && pages.length > 1) ? `
+              <button onclick="event.stopPropagation(); stepProjectPage('${contextKey}', '${project.id}', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-opacity" title="上一张效果图">‹</button>
+              <button onclick="event.stopPropagation(); stepProjectPage('${contextKey}', '${project.id}', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-zinc-900/75 hover:bg-zinc-900 text-white flex items-center justify-center transition-opacity" title="下一张效果图">›</button>
+              <span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 bg-zinc-900/80 text-white rounded font-mono text-[10px] tracking-widest">${imgData.badge} ${safeIdx + 1} / ${pages.length}</span>
+            ` : ''}
+          </div>
+        `;
+      }
+      const activeColor = project.colors[colorIdx || 0] || project.colors[0];
+      return getProductSvg(project.id, activeColor.hex, activeColor.accent);
+    }
+
+    // ========================================================================
+    // 3. 浏览器本地 PDF 解析引擎（兼容 file:// 双击打开，无需外部 Worker 跨域）
+    // ========================================================================
+    async function processPortfolioPdf(file, displayName) {
+      if (!file) return;
+      const fileName = displayName || (file.name) || 'portfolio.pdf';
+
+      // 立即生成原版 PDF 直览地址（即便断网也能直接打开原版 PDF）
+      if (rawPdfBlobUrl) URL.revokeObjectURL(rawPdfBlobUrl);
+      rawPdfBlobUrl = URL.createObjectURL(file);
+      document.getElementById('pdf-raw-btn').classList.remove('hidden');
+
+      const statusEl = document.getElementById('pdf-status-text');
+      const progressWrap = document.getElementById('pdf-progress-wrap');
+      const progressBar = document.getElementById('pdf-progress-bar');
+
+      if (typeof pdfjsLib === 'undefined') {
+        statusEl.textContent = '当前为离线环境，已开启「原版 PDF 直览」；也可在各作品右下角直接导入 JPG/PNG 效果图';
+        showToast('已加载原版 PDF，点击顶部绿色按钮可直接阅读');
+        e.target.value = '';
+        return;
+      }
+
+      statusEl.textContent = '正在本地解析作品集 PDF 高清效果图，请稍候（约 5~10 秒）...';
+      progressWrap.classList.remove('hidden');
+      progressBar.style.width = '5%';
+
+      try {
+        // 关键：disableWorker: true 配合内联加载的 pdf.worker.min.js，彻底绕过本地 file:// 跨域拦截
+        const arrayBuffer = await file.arrayBuffer();
+        const loadingTask = pdfjsLib.getDocument({
+          data: new Uint8Array(arrayBuffer),
+          disableWorker: true,
+          isEvalSupported: false
+        });
+        const pdf = await loadingTask.promise;
+        const totalPages = pdf.numPages;
+
+        // 辅助函数：将指定页码渲染为高清 JPEG DataURL
+        async function renderPageToDataUrl(pageNum, scale = 1.25) {
+          if (pageNum < 1 || pageNum > totalPages) return null;
+          const page = await pdf.getPage(pageNum);
+          const viewport = page.getViewport({ scale });
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+          canvas.width = 0;
+          canvas.height = 0;
+          return dataUrl;
+        }
+
+        // 按 69 页作品集精准页码逐项提取，边提取边刷新页面，让用户立刻看到效果
+        let completed = 0;
+        for (const proj of PROJECTS) {
+          const urls = [];
+          const targetPages = totalPages >= 60 ? proj.pdfPages : [Math.min(completed + 1, totalPages)];
+          for (const pNum of targetPages) {
+            const url = await renderPageToDataUrl(pNum);
+            if (url) urls.push(url);
+          }
+          pdfImagesMap[proj.id] = urls;
+          cardPageMap[proj.id] = 0;
+          completed++;
+          const pct = Math.round((completed / PROJECTS.length) * 100);
+          progressBar.style.width = pct + '%';
+          statusEl.textContent = `正在提取真实效果图 (${completed}/${PROJECTS.length})：${proj.title}...`;
+          // 每解析完一个项目立即局部刷新，无需等全部完成
+          renderAll();
+        }
+
+        statusEl.textContent = `解析成功！已提取 ${fileName} 中的真实 KeyShot 效果图（点击图片左右箭头可翻页）`;
+        document.getElementById('pdf-reset-btn').classList.remove('hidden');
+        setTimeout(() => progressWrap.classList.add('hidden'), 800);
+        showToast('作品集 PDF 解析完成，已切换为真实效果图！');
+      } catch (err) {
+        console.error('PDF 解析异常:', err);
+        progressWrap.classList.add('hidden');
+        statusEl.textContent = '自动切图遇到浏览器限制，请点击右侧绿色「原版 PDF 直览」直接看完整作品集，或在各作品右下角导入 JPG/PNG 图';
+        showToast('已为你开启「原版 PDF 直览」模式');
+      }
+    }
+
+    // 手动重新导入（可选）
+    document.getElementById('pdf-file-input').addEventListener('change', async function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      await processPortfolioPdf(file, file.name);
+      e.target.value = '';
+    });
+
+    // 页面打开时自动读取同目录下的 portfolio.pdf，访客无需手动导入
+    window.addEventListener('load', async function () {
+      const statusEl = document.getElementById('pdf-status-text');
+      if (typeof pdfjsLib === 'undefined') {
+        statusEl.textContent = 'PDF 引擎未加载（网络不通），可点击右侧按钮手动导入 PDF';
+        return;
+      }
+      try {
+        statusEl.textContent = '正在自动加载同目录作品集 PDF，请稍候...';
+        const resp = await fetch('portfolio.pdf', { cache: 'no-cache' });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const buf = await resp.arrayBuffer();
+        const blob = new Blob([buf], { type: 'application/pdf' });
+        await processPortfolioPdf(blob, 'portfolio.pdf');
+      } catch (err) {
+        console.warn('自动加载 portfolio.pdf 失败:', err);
+        statusEl.textContent = '未能自动读取 portfolio.pdf（本地双击 file:// 打开时属正常现象）；可点击按钮手动导入，或直接浏览已内置的效果图';
+      }
+    });
+
+    function openRawPdfModal() {
+      if (!rawPdfBlobUrl) return;
+      document.getElementById('raw-pdf-frame').src = rawPdfBlobUrl;
+      document.getElementById('raw-pdf-modal').classList.remove('hidden');
+    }
+
+    function closeRawPdfModal() {
+      document.getElementById('raw-pdf-modal').classList.add('hidden');
+    }
+
+    function resetPdfImages() {
+      Object.keys(pdfImagesMap).forEach((k) => delete pdfImagesMap[k]);
+      Object.keys(customSingleImages).forEach((k) => delete customSingleImages[k]);
+      if (rawPdfBlobUrl) {
+        URL.revokeObjectURL(rawPdfBlobUrl);
+        rawPdfBlobUrl = null;
+      }
+      document.getElementById('pdf-raw-btn').classList.add('hidden');
+      document.getElementById('pdf-reset-btn').classList.add('hidden');
+      document.getElementById('pdf-status-text').textContent =
+        '页面打开会自动加载同目录的 portfolio.pdf，无需手动导入（本地双击打开时需手动导入）';
+      renderAll();
+      showToast('已恢复默认展示视图');
+    }
+
+    // 单项目本地图片导入（支持一次多选多张 JPG/PNG 效果图）
+    function uploadSingleImage(projectId, inputEl) {
+      const files = inputEl.files;
+      if (!files || files.length === 0) return;
+      customSingleImages[projectId] = Array.from(files).map((f) => URL.createObjectURL(f));
+      cardPageMap[projectId] = 0;
+      if (PROJECTS[heroState.idx]?.id === projectId) heroState.pageIdx = 0;
+      renderAll();
+      if (galleryState.open) renderGalleryModal();
+      if (detailState.open) renderDetailModal();
+      showToast(`已导入 ${files.length} 张本地效果图`);
+      inputEl.value = '';
+    }
+
+    // 翻页控制（同时支持手动导入多图与 PDF 解析多页图）
+    function stepProjectPage(contextKey, projectId, delta) {
+      const imgData = getProjectImageList(projectId);
+      if (!imgData || imgData.list.length <= 1) return;
+      const len = imgData.list.length;
+      if (contextKey === 'hero') {
+        heroState.pageIdx = (heroState.pageIdx + delta + len) % len;
+        renderHeroShowcase();
+      } else if (contextKey === 'gallery') {
+        galleryState.pageIdx = (galleryState.pageIdx + delta + len) % len;
+        renderGalleryModal();
+      } else if (contextKey === 'detail') {
+        detailState.pageIdx = (detailState.pageIdx + delta + len) % len;
+        renderDetailModal();
+      } else {
+        cardPageMap[projectId] = ((cardPageMap[projectId] || 0) + delta + len) % len;
+        renderWorks();
+      }
+    }
+
+    // ========================================================================
+    // 4. 渲染函数：首屏展台、分类栏、作品区、全屏画廊、项目详情弹窗
+    // ========================================================================
+    function renderHeroShowcase() {
+      const proj = PROJECTS[heroState.idx] || PROJECTS[0];
+      const activeColor = proj.colors[heroState.colorIdx] || proj.colors[0];
+      const container = document.getElementById('hero-showcase');
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-[11px] font-mono tracking-[0.16em] text-zinc-400">
+          <span>${proj.index} / ${proj.brand}</span>
+          <button onclick="openGallery(${heroState.idx})" class="inline-flex items-center gap-1 px-2.5 py-1 border border-zinc-200 rounded text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 transition-colors font-sans text-[11px]">
+            全屏查看大图
+          </button>
+        </div>
+
+        <div class="relative aspect-[10/7] rounded-md overflow-hidden bg-[#F7F7F5] border border-zinc-100">
+          ${renderVisualHtml(proj, heroState.colorIdx, heroState.pageIdx, 'hero')}
+          <label class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 bg-white/90 hover:bg-zinc-900 hover:text-white text-zinc-700 border border-zinc-200 rounded text-[10px] tracking-wider cursor-pointer transition-colors">
+            导入效果图
+            <input type="file" accept="image/*" multiple class="hidden" onchange="uploadSingleImage('${proj.id}', this)" />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div>
+            <h2 class="text-sm font-medium tracking-wide text-zinc-900">${proj.title}</h2>
+            <p class="text-[11px] text-zinc-400 mt-0.5 tracking-wider">${proj.enTitle}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            ${proj.colors.map((sw, cIdx) => `
+              <button onclick="selectHeroColor(${cIdx})" title="${sw.name}"
+                class="w-4 h-4 rounded-sm transition-all ${heroState.colorIdx === cIdx ? 'ring-1 ring-offset-2 ring-zinc-900 scale-105' : 'border border-zinc-300'}"
+                style="background-color:${sw.hex}"></button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-zinc-100">
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${PROJECTS.map((p, idx) => `
+              <button onclick="selectHeroProject(${idx})" title="${p.title}"
+                class="shrink-0 w-16 text-left border rounded overflow-hidden transition-all ${idx === heroState.idx ? 'border-zinc-900 opacity-100' : 'border-zinc-200 opacity-60 hover:opacity-100'}">
+                <div class="aspect-[10/7] bg-[#F7F7F5] overflow-hidden">
+                  ${renderVisualHtml(p, 0, 0, 'thumb')}
+                </div>
+                <div class="px-1 py-0.5 bg-white font-mono text-[9px] text-zinc-500 text-center">${p.index}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectHeroProject(idx) {
+      heroState.idx = idx;
+      heroState.colorIdx = 0;
+      heroState.pageIdx = 0;
+      renderHeroShowcase();
+    }
+
+    function selectHeroColor(cIdx) {
+      heroState.colorIdx = cIdx;
+      renderHeroShowcase();
+    }
+
+    function renderCategoryTabs() {
+      const el = document.getElementById('category-tabs');
+      el.innerHTML = CATEGORIES.map((cat) => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button onclick="setCategory('${cat.id}')"
+            class="pb-1.5 transition-all border-b ${active ? 'text-zinc-900 font-medium border-zinc-900' : 'text-zinc-400 border-transparent hover:text-zinc-700'}">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      selectedCategory = catId;
+      renderCategoryTabs();
+      renderWorks();
+    }
+
+    function setWorksLayout(mode) {
+      worksLayout = mode;
+      const btnShow = document.getElementById('btn-layout-showcase');
+      const btnGrid = document.getElementById('btn-layout-grid');
+      if (mode === 'showcase') {
+        btnShow.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-white transition-colors';
+        btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 text-zinc-500 hover:text-zinc-900 transition-colors';
+      } else {
+        btnGrid.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 text-white transition-colors';
+        btnShow.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 text-zinc-500 hover:text-zinc-900 transition-colors';
+      }
+      renderWorks();
+    }
+
+    function selectCardColor(projectId, cIdx) {
+      cardColorMap[projectId] = cIdx;
+      renderWorks();
+    }
+
+    function renderWorks() {
+      const container = document.getElementById('works-container');
+      const list = selectedCategory === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === selectedCategory);
+
+      if (worksLayout === 'showcase') {
+        container.innerHTML = `
+          <div class="divide-y divide-zinc-200">
+            ${list.map((proj, i) => {
+              const globalIdx = PROJECTS.findIndex((p) => p.id === proj.id);
+              const cIdx = cardColorMap[proj.id] || 0;
+              const pIdx = cardPageMap[proj.id] || 0;
+              const activeColor = proj.colors[cIdx] || proj.colors[0];
+              const isRev = i % 2 === 1;
+              return `
+                <article class="py-14 first:pt-2 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  <div class="lg:col-span-7 space-y-3 ${isRev ? 'lg:order-2' : ''}">
+                    <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.2em] text-zinc-400 uppercase">
+                      <span>${proj.index} · DISPLAY RENDERING</span>
+                      <button onclick="openGallery(${globalIdx})" class="px-2.5 py-1 border border-zinc-200 rounded text-zinc-600 hover:border-zinc-900 hover:text-zinc-900 font-sans text-[11px] tracking-normal normal-case transition-colors">
+                        全屏大图
+                      </button>
+                    </div>
+                    <div class="relative aspect-[10/7] w-full rounded-lg overflow-hidden border border-zinc-200/80 bg-[#F7F7F5]">
+                      ${renderVisualHtml(proj, cIdx, pIdx, 'card')}
+                      <label class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 bg-white/90 hover:bg-zinc-900 hover:text-white text-zinc-700 border border-zinc-200 rounded text-[10px] tracking-wider cursor-pointer transition-colors">
+                        导入实拍/KeyShot图
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="uploadSingleImage('${proj.id}', this)" />
+                      </label>
+                    </div>
+                    <div class="flex items-center justify-between pt-1 text-xs">
+                      <span class="font-mono text-[11px] text-zinc-500">CMF · ${activeColor.name} (${activeColor.pantone})</span>
+                      <div class="flex items-center gap-2">
+                        ${proj.colors.map((sw, idx) => `
+                          <button onclick="selectCardColor('${proj.id}', ${idx})" title="${sw.name}"
+                            class="w-4 h-4 rounded-sm transition-all ${cIdx === idx ? 'ring-1 ring-offset-2 ring-zinc-900 scale-105' : 'border border-zinc-300'}"
+                            style="background-color:${sw.hex}"></button>
+                        `).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-5 space-y-5 ${isRev ? 'lg:order-1' : ''}">
+                    <div class="space-y-2">
+                      <div class="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase">
+                        <span>${proj.brand}</span>
+                        <span class="w-5 h-px bg-zinc-300"></span>
+                        <span>${proj.categoryLabel}</span>
+                      </div>
+                      <h3 class="text-2xl font-light tracking-wide text-zinc-900">${proj.title}</h3>
+                      <p class="font-mono text-[11px] tracking-[0.12em] text-zinc-400">${proj.enTitle}</p>
+                    </div>
+                    <p class="text-sm text-zinc-600 font-light leading-7">${proj.summary}</p>
+                    <div class="flex flex-wrap gap-2">
+                      ${proj.specs.map((s) => `<span class="px-3 py-1 text-[11px] tracking-wider text-zinc-600 border border-zinc-200 rounded bg-[#FAFAF9]">${s}</span>`).join('')}
+                    </div>
+                    <p class="text-xs text-zinc-500 font-light leading-6 pl-3 border-l border-dashed border-zinc-300">${proj.designStrategy[0]}</p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                      <button onclick="openGallery(${globalIdx})" class="px-5 py-2.5 bg-zinc-900 text-white rounded-md text-xs tracking-[0.16em] hover:bg-zinc-700 transition-colors">
+                        全屏效果图
+                      </button>
+                      <button onclick="openDetailModal(${globalIdx})" class="px-5 py-2.5 border border-zinc-300 rounded-md text-zinc-800 text-xs tracking-[0.16em] hover:border-zinc-900 transition-colors">
+                        完整设计策略 ↗
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            ${list.map((proj) => {
+              const globalIdx = PROJECTS.findIndex((p) => p.id === proj.id);
+              return `
+                <article class="group flex flex-col">
+                  <div onclick="openGallery(${globalIdx})" class="relative aspect-[4/3] rounded-md overflow-hidden bg-[#F7F7F5] border border-zinc-200/70 group-hover:border-zinc-900 transition-colors cursor-pointer">
+                    <div class="w-full h-full group-hover:scale-[1.03] transition-transform duration-500">
+                      ${renderVisualHtml(proj, 0, 0, 'grid')}
+                    </div>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 left-2.5 px-2.5 py-1 bg-zinc-900/90 text-white rounded text-[10px] tracking-[0.15em]">
+                      查看效果图
+                    </span>
+                  </div>
+                  <div class="pt-4 flex flex-col gap-1.5 flex-1">
+                    <div class="flex items-center justify-between">
+                      <span class="font-mono text-sm font-light tracking-[0.15em] text-zinc-400 group-hover:text-zinc-900">${proj.index}</span>
+                      <span class="font-mono text-[10px] tracking-[0.15em] uppercase text-zinc-400">${proj.brand.split(' ')[0]}</span>
+                    </div>
+                    <div class="w-full h-px bg-zinc-200 group-hover:bg-zinc-900 transition-colors my-0.5"></div>
+                    <h3 onclick="openGallery(${globalIdx})" class="text-sm font-medium tracking-wide text-zinc-900 cursor-pointer hover:underline underline-offset-4">${proj.title}</h3>
+                    <p class="text-xs text-zinc-500 font-light line-clamp-2 leading-relaxed mt-0.5">${proj.summary}</p>
+                    <div class="flex items-center justify-between pt-3 mt-auto">
+                      <div class="flex items-center gap-1.5">
+                        ${proj.colors.map((c) => `<span class="w-2.5 h-2.5 rounded-sm border border-zinc-300" style="background-color:${c.hex}" title="${c.name}"></span>`).join('')}
+                      </div>
+                      <div class="flex items-center gap-2.5 text-[11px]">
+                        <button onclick="openGallery(${globalIdx})" class="text-zinc-900 font-medium hover:underline">效果图</button>
+                        <span class="text-zinc-300">|</span>
+                        <button onclick="openDetailModal(${globalIdx})" class="text-zinc-400 hover:text-zinc-900">项目详情</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+    }
+
+    // ========================================================================
+    // 5. 全屏效果图画廊弹窗 (Lightbox)
+    // ========================================================================
+    function openGallery(projIdx) {
+      galleryState = { open: true, projIdx, colorIdx: 0, pageIdx: 0 };
+      document.getElementById('gallery-modal').classList.remove('hidden');
+      renderGalleryModal();
+    }
+
+    function closeGallery() {
+      galleryState.open = false;
+      document.getElementById('gallery-modal').classList.add('hidden');
+    }
+
+    function stepGalleryProject(delta) {
+      galleryState.projIdx = (galleryState.projIdx + delta + PROJECTS.length) % PROJECTS.length;
+      galleryState.colorIdx = 0;
+      galleryState.pageIdx = 0;
+      renderGalleryModal();
+    }
+
+    function renderGalleryModal() {
+      const proj = PROJECTS[galleryState.projIdx];
+      const activeColor = proj.colors[galleryState.colorIdx] || proj.colors[0];
+      const el = document.getElementById('gallery-inner');
+
+      el.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-4 border-b border-zinc-800">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs tracking-[0.25em] text-zinc-400">效果展示 / DISPLAY RENDERINGS</span>
+            <span class="hidden sm:inline w-6 h-px bg-zinc-700"></span>
+            <span class="text-xs sm:text-sm tracking-wider text-white font-medium">${proj.index} · ${proj.title}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="closeGallery(); openDetailModal(${galleryState.projIdx})" class="px-3.5 py-1.5 border border-zinc-700 hover:border-white rounded text-[11px] tracking-widest text-zinc-300 hover:text-white transition-colors">
+              完整项目解析 ↗
+            </button>
+            <button onclick="closeGallery()" class="px-3 py-1.5 hover:bg-zinc-800 rounded text-zinc-300 hover:text-white text-sm">✕</button>
+          </div>
+        </div>
+
+        <div class="flex-1 relative flex items-center justify-center px-4 sm:px-16 py-6 min-h-0">
+          <button onclick="stepGalleryProject(-1)" class="absolute left-2 sm:left-6 z-20 w-10 h-10 rounded-full bg-zinc-900/80 hover:bg-white hover:text-zinc-900 border border-zinc-700 text-white text-lg">‹</button>
+          <div class="w-full max-w-4xl flex flex-col gap-4">
+            <div class="aspect-[10/7] w-full max-h-[62vh] mx-auto rounded-lg border border-zinc-800 shadow-2xl overflow-hidden bg-[#F7F7F5]">
+              ${renderVisualHtml(proj, galleryState.colorIdx, galleryState.pageIdx, 'gallery')}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 px-1 text-xs">
+              <div>
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-zinc-400 uppercase tracking-[0.18em]">${proj.brand}</span>
+                  <span class="text-zinc-600">/</span>
+                  <span class="text-zinc-200">${proj.enTitle}</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 font-light mt-0.5">${proj.summary}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-[11px] text-zinc-400">${activeColor.name} · ${activeColor.pantone}</span>
+                <div class="flex items-center gap-2">
+                  ${proj.colors.map((sw, idx) => `
+                    <button onclick="galleryState.colorIdx=${idx}; renderGalleryModal()" title="${sw.name}"
+                      class="w-5 h-5 rounded-sm ${galleryState.colorIdx === idx ? 'ring-2 ring-white ring-offset-2 ring-offset-zinc-950' : 'border border-zinc-600'}"
+                      style="background-color:${sw.hex}"></button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+          <button onclick="stepGalleryProject(1)" class="absolute right-2 sm:right-6 z-20 w-10 h-10 rounded-full bg-zinc-900/80 hover:bg-white hover:text-zinc-900 border border-zinc-700 text-white text-lg">›</button>
+        </div>
+
+        <div class="border-t border-zinc-800 px-5 sm:px-8 py-3.5 bg-zinc-950">
+          <div class="flex items-center gap-2.5 overflow-x-auto pb-1">
+            ${PROJECTS.map((item, idx) => `
+              <button onclick="openGallery(${idx})"
+                class="shrink-0 w-24 sm:w-28 text-left rounded overflow-hidden border transition-all ${idx === galleryState.projIdx ? 'border-white opacity-100' : 'border-zinc-800 opacity-50 hover:opacity-90'}">
+                <div class="aspect-[10/7] bg-[#F7F7F5] overflow-hidden">${renderVisualHtml(item, 0, 0, 'thumb')}</div>
+                <div class="px-1.5 py-1 bg-zinc-900 flex items-center justify-between gap-1">
+                  <span class="font-mono text-[9px] text-zinc-400">${item.index}</span>
+                  <span class="text-[10px] text-zinc-200 truncate">${item.title}</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ========================================================================
+    // 6. 完整项目详情弹窗 (Case Study Modal)
+    // ========================================================================
+    function openDetailModal(projIdx) {
+      detailState = { open: true, projIdx, colorIdx: 0, pageIdx: 0 };
+      document.getElementById('detail-modal').classList.remove('hidden');
+      renderDetailModal();
+    }
+
+    function closeDetailModal() {
+      detailState.open = false;
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function renderDetailModal() {
+      const proj = PROJECTS[detailState.projIdx];
+      const activeColor = proj.colors[detailState.colorIdx] || proj.colors[0];
+      const pillars = [
+        { cn: '认知力', en: 'Form' },
+        { cn: '体验感', en: 'Experience' },
+        { cn: '精致感', en: 'Product Line' }
+      ];
+
+      document.getElementById('detail-inner').innerHTML = `
+        <div class="flex items-center justify-between px-6 sm:px-10 py-4 border-b border-zinc-200 bg-white">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs tracking-[0.2em] text-zinc-900 font-semibold">${proj.index}</span>
+            <span class="w-6 h-px bg-zinc-300"></span>
+            <span class="text-xs tracking-[0.15em] uppercase text-zinc-500">${proj.brand} / ${proj.categoryLabel}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openDetailModal((${detailState.projIdx} - 1 + ${PROJECTS.length}) % ${PROJECTS.length})" class="px-2.5 py-1 hover:bg-zinc-100 rounded text-zinc-600">‹</button>
+            <button onclick="openDetailModal((${detailState.projIdx} + 1) % ${PROJECTS.length})" class="px-2.5 py-1 hover:bg-zinc-100 rounded text-zinc-600">›</button>
+            <button onclick="closeDetailModal()" class="px-2.5 py-1 hover:bg-zinc-900 hover:text-white rounded text-zinc-700">✕</button>
+          </div>
+        </div>
+
+        <div class="overflow-y-auto px-6 sm:px-10 py-8 space-y-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[11px] tracking-[0.2em] text-zinc-400">效果展示 / Display renderings</p>
+                  <div class="w-6 h-px bg-zinc-900 mt-1.5"></div>
+                </div>
+                <button onclick="closeDetailModal(); openGallery(${detailState.projIdx})" class="px-2.5 py-1 border border-zinc-200 rounded text-[11px] text-zinc-600 hover:border-zinc-900 hover:text-zinc-900">全屏看大图</button>
+              </div>
+              <div class="aspect-[10/7] w-full rounded-md overflow-hidden border border-zinc-200/80 bg-[#F7F7F5]">
+                ${renderVisualHtml(proj, detailState.colorIdx, detailState.pageIdx, 'detail')}
+              </div>
+              <div class="flex items-center justify-between py-3 border-b border-zinc-200 text-xs">
+                <span class="text-zinc-500">CMF · <strong class="text-zinc-900 font-medium">${activeColor.name}</strong></span>
+                <div class="flex items-center gap-2">
+                  ${proj.colors.map((sw, idx) => `
+                    <button onclick="detailState.colorIdx=${idx}; renderDetailModal()" title="${sw.name}"
+                      class="w-5 h-5 rounded-sm ${detailState.colorIdx === idx ? 'ring-1 ring-offset-2 ring-zinc-900' : 'border border-zinc-300'}"
+                      style="background-color:${sw.hex}"></button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <p class="text-[11px] tracking-[0.2em] text-zinc-400">关于项目 / About project</p>
+                <div class="w-6 h-px bg-zinc-900 mt-1.5 mb-5"></div>
+                <p class="font-mono text-[11px] tracking-[0.15em] uppercase text-zinc-400 mb-1.5">${proj.enTitle}</p>
+                <h3 class="text-2xl font-light text-zinc-900 tracking-wide">${proj.title}</h3>
+                <p class="mt-4 text-sm text-zinc-600 leading-7 font-light">${proj.summary}</p>
+              </div>
+              <div class="border-t border-zinc-200 divide-y divide-zinc-100 text-xs">
+                <div class="py-3 flex justify-between gap-4"><span class="text-zinc-400 shrink-0">品牌 / Brand</span><span class="text-zinc-900 font-medium text-right">${proj.brand}</span></div>
+                <div class="py-3 flex justify-between gap-4"><span class="text-zinc-400 shrink-0">职责 / Role</span><span class="text-zinc-800 text-right">${proj.role}</span></div>
+                <div class="py-3 flex justify-between gap-4"><span class="text-zinc-400 shrink-0">用户 / Target</span><span class="text-zinc-700 text-right">${proj.targetUser}</span></div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${proj.specs.map((s) => `<span class="px-3 py-1 text-[11px] text-zinc-600 border border-zinc-200 rounded bg-[#FAFAF9]">${s}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-8 border-t border-zinc-200">
+            <div class="mb-6">
+              <p class="text-[11px] tracking-[0.2em] text-zinc-400">设计导向 / Innovation strategy</p>
+              <div class="w-6 h-px bg-zinc-900 mt-1.5"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+              ${proj.designStrategy.map((item, idx) => {
+                const p = pillars[idx] || { cn: '维度 0' + (idx + 1), en: 'Strategy' };
+                return `
+                  <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                      <div>
+                        <span class="text-sm font-medium tracking-[0.2em] text-zinc-900">${p.cn}</span>
+                        <span class="block font-mono text-[10px] tracking-[0.15em] text-zinc-400 uppercase mt-0.5">${p.en}</span>
+                      </div>
+                      <div class="flex-1 h-px bg-zinc-200"></div>
+                      <span class="font-mono text-[11px] text-zinc-300">0${idx + 1}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-600 leading-7 font-light pl-3 border-l border-dashed border-zinc-300">${item}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-zinc-100 flex items-center justify-between font-mono text-[10px] tracking-[0.35em] text-zinc-400 uppercase">
+            <span>2 0 2 4</span>
+            <span>C O L D · D E S I G N</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // ========================================================================
+    // 7. 通用交互工具（复制、移动端菜单、快捷键、Toast）
+    // ========================================================================
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`已复制${label}：${text}`);
+      } catch {
+        showToast(`${label}：${text}`);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (galleryState.open) {
+        if (e.key === 'Escape') closeGallery();
+        if (e.key === 'ArrowLeft') stepGalleryProject(-1);
+        if (e.key === 'ArrowRight') stepGalleryProject(1);
+      } else if (detailState.open) {
+        if (e.key === 'Escape') closeDetailModal();
+      }
+    });
+
+    function renderAll() {
+      renderHeroShowcase();
+      renderCategoryTabs();
+      renderWorks();
+    }
+
+    // 初始化渲染
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>
