@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>吴冬燕 Portfolio 2024—2026</title>
+<style>
+@page { size: 297mm 167.06mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #FFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",Arial,sans-serif; color: #3A3A3A; font-weight: 300; }
+.page { width: 297mm; height: 167.06mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #FFF; }
+.page:last-child { page-break-after: auto; }
+
+/* ---------- 封面 ---------- */
+.cover { display: flex; align-items: center; }
+.cov-block { width: 100%; padding: 0 18mm; }
+.cov-word { font-size: 44pt; font-weight: 300; letter-spacing: .10em; color: #4A4A4A; }
+.cov-rule { height: .5pt; background: #D9D7D3; margin: 6mm 0 4mm; }
+.cov-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.cov-sub { font-size: 8pt; letter-spacing: .14em; color: #8C8C8C; }
+.cov-sub-cn { font-size: 8pt; color: #8C8C8C; margin-top: 2.2mm; letter-spacing: .06em; }
+.cov-right { text-align: right; }
+.cov-year { font-size: 8pt; letter-spacing: .14em; color: #8C8C8C; margin-top: 2.2mm; }
+
+/* ---------- CONTENT ---------- */
+.content { padding: 13mm 18mm 9mm; }
+.c-head { text-align: center; margin-bottom: 8mm; }
+.c-title { font-size: 11pt; letter-spacing: .38em; color: #4A4A4A; font-weight: 300; }
+.c-rule { display: block; width: 26mm; height: .5pt; background: #BDBBB6; margin: 3mm auto 0; }
+.c-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm 8mm; }
+.c-thumb { width: 100%; height: 30mm; overflow: hidden; background: #F3F2F0; }
+.c-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.c-cap { display: flex; align-items: baseline; gap: 3mm; margin-top: 2mm; }
+.c-num { font-size: 11pt; color: #4A4A4A; font-weight: 300; border-bottom: .5pt solid #D9D7D3; padding-bottom: .5mm; }
+.c-label { font-size: 7pt; color: #8C8C8C; letter-spacing: .06em; }
+
+/* ---------- 项目白页 ---------- */
+.proj { padding: 14mm 18mm 13mm; display: flex; flex-direction: column; }
+.p-top { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .18em; color: #8C8C8C; }
+.brand { text-transform: uppercase; }
+.p-title { font-size: 24pt; font-weight: 300; letter-spacing: .03em; color: #333; margin-top: 8mm; }
+.p-en { font-size: 7.5pt; letter-spacing: .16em; color: #8C8C8C; margin-top: 2mm; text-transform: uppercase; }
+.p-cols { display: flex; gap: 16mm; flex: 1; align-items: center; }
+.col-left { width: 152mm; }
+.col-right { flex: 1; }
+.lbl { font-size: 8pt; letter-spacing: .1em; color: #4A4A4A; position: relative; padding-bottom: 2mm; }
+.lbl-en { font-size: 6.5pt; color: #B5B3AE; letter-spacing: .16em; margin-left: 3mm; text-transform: uppercase; }
+.lbl-line { position: absolute; left: 0; bottom: 0; width: 100%; height: .5pt; background: #D9D7D3; }
+.mt { margin-top: 6mm; }
+.kv { display: flex; align-items: flex-start; margin-top: 2.4mm; }
+.kv dt { width: 15mm; flex: none; font-size: 7.2pt; color: #8C8C8C; letter-spacing: .06em; }
+.kv dd { font-size: 7.6pt; line-height: 1.6; color: #464646; }
+.mt2 { margin-top: 6mm; }
+.strat { list-style: none; margin-top: 2.6mm; }
+.strat li { font-size: 7.4pt; line-height: 1.62; color: #464646; position: relative; padding-left: 4.4mm; margin-bottom: 1.4mm; }
+.strat li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 2.4mm; height: .5pt; background: #B5B3AE; }
+.specs { font-size: 7.4pt; line-height: 1.7; color: #464646; margin-top: 2.6mm; }
+.sws { display: flex; gap: 6mm; margin-top: 3mm; flex-wrap: wrap; }
+.sw { width: 18mm; }
+.chip { width: 100%; height: 12mm; border: .4pt solid rgba(0,0,0,.07); }
+.sw-n { font-size: 6.6pt; color: #464646; margin-top: 1.6mm; }
+.sw-h { font-size: 6pt; color: #B5B3AE; margin-top: .6mm; letter-spacing: .02em; }
+.p-foot { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .16em; color: #8C8C8C; }
+
+/* ---------- 满版幻灯片 ---------- */
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.s-foot { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; padding: 0 6mm 3.4mm; font-size: 5.6pt; letter-spacing: .1em; color: rgba(0,0,0,.28); }
+</style></head><body>
+<section class="page cover">
+  <div class="cov-block">
+    <div class="cov-word">Portfolio</div>
+    <div class="cov-rule"></div>
+    <div class="cov-row">
+      <div>
+        <div class="cov-sub">Cold / Product design selection</div>
+        <div class="cov-sub-cn">吴冬燕 产品设计选集</div>
+      </div>
+      <div class="cov-right">
+        <div class="cov-sub">Industrial Design</div>
+        <div class="cov-year">2024 — 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page content">
+  <div class="c-head"><span class="c-title">CONTENT</span><span class="c-rule"></span></div>
+  <div class="c-grid">
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/mikit-set-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">01</span>
+          <span class="c-label">键鼠外设</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/mikit-retro-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">02</span>
+          <span class="c-label">键鼠外设</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/ugreen-keyboard-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">03</span>
+          <span class="c-label">键鼠外设</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/ugreen-cassette-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">04</span>
+          <span class="c-label">数码快充</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/ugreen-ice-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">05</span>
+          <span class="c-label">数码快充</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/s2608-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">06</span>
+          <span class="c-label">潮玩生活</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/retro-2.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">07</span>
+          <span class="c-label">生活家电</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/supor-blender-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">08</span>
+          <span class="c-label">生活家电</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/opple-lamp-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">09</span>
+          <span class="c-label">生活家电</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/kaibo-iron-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">10</span>
+          <span class="c-label">生活家电</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/tiseed-monitor-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">11</span>
+          <span class="c-label">智能与母婴</span>
+        </div>
+      </div>
+      <div class="c-cell">
+        <div class="c-thumb"><img src="images/asd-thermos-1.jpg" alt=""></div>
+        <div class="c-cap">
+          <span class="c-num">12</span>
+          <span class="c-label">智能与母婴</span>
+        </div>
+      </div></div>
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">MIKIT™ 觅己</span><span class="p-idx">PROJECT 01 / 12</span></div>
+  <h1 class="p-title">M01 &amp; R80 轻音键鼠套装</h1>
+  <div class="p-en">MIKIT M01 Mouse &amp; R80 Low-Profile Keyboard</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>键鼠外设</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>95后年轻女性，注重桌面颜值与精致轻办公体验</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>以“通透感、精致感、时尚感”为核心情绪板，打造适配小手人群的半透磨砂轻音鼠标与 80 配列矮轴三模机械键盘。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>M01 鼠标采用双层半透磨砂装饰后盖与磁吸拆卸结构，内置 2.4G 接收器与五号电池仓，搭配亲肤硅胶滚轮与轻音微动。</li><li>R80 键盘采用紧凑 80 配列矮轴方案，配备全键热插拔、独立金属音量旋钮、氛围灯带与两段式脚撑，兼容 Win/Mac 双系统。</li><li>深度参与生产落地：全流程跟进 Pantone 色卡对色（PQ-5155C / PQ-677C / PQ-538C / PQ-291C）、热升华工艺与硅胶滚轮手感调试。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">80 配列矮轴 / 三模连接 · 半透磨砂后盖 / 磁吸快拆 · RGB 背光 / 独立金属旋钮</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#A8CBE8"></div>
+                 <div class="sw-n">雾海冰蓝</div><div class="sw-h">#A8CBE8</div></div><div class="sw"><div class="chip" style="background:#F2C6D0"></div>
+                 <div class="sw-n">甜茶樱粉</div><div class="sw-h">#F2C6D0</div></div><div class="sw"><div class="chip" style="background:#CFC4E3"></div>
+                 <div class="sw-n">紫藤粉雾</div><div class="sw-h">#CFC4E3</div></div><div class="sw"><div class="chip" style="background:#F5DFC9"></div>
+                 <div class="sw-n">白月橙曦</div><div class="sw-h">#F5DFC9</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>外观深化 / CMF 与量产跟进</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-4.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-5.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-set-6.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">MIKIT™ 觅己</span><span class="p-idx">PROJECT 02 / 12</span></div>
+  <h1 class="p-title">复古趣味交互矮轴键盘</h1>
+  <div class="p-en">MIKIT Retro Tactile Keyboard</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>键鼠外设</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>追求个性桌面美学、悦己经济的年轻职场人群</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>从经典老爷车与复古家电中提炼色彩与机械操作符号，将情感共鸣与趣味机械交互融入 80 配列无线键盘。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>创新右侧功能区交互：配备标志性木质圆球拨杆（三模切换）与双纹理质感旋钮（独立调节音量与背光亮度），让日常操作充满解压仪式感。</li><li>围绕“认知力 Form — 体验感 Experience — 精致感 Product Line”三维策略，在同质化键盘市场中建立高辨识度品牌 PI。</li><li>柔和复古薄荷绿与奶油白撞色，搭配圆润双阶梯边框与金属电镀细节，兼顾办公室、居家与第三空间携带。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">80 配列 / 矮轴三模 · 木球拨杆模式切换 · 双独立电镀旋钮</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#B9D3C2"></div>
+                 <div class="sw-n">复古薄荷绿</div><div class="sw-h">#B9D3C2</div></div><div class="sw"><div class="chip" style="background:#EBE4D5"></div>
+                 <div class="sw-n">奶油燕麦白</div><div class="sw-h">#EBE4D5</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计 / 交互与 CMF 策略</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/mikit-retro-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-retro-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/mikit-retro-3.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">UGREEN 绿联</span><span class="p-idx">PROJECT 03 / 12</span></div>
+  <h1 class="p-title">MUSIC TIME 屏显客制化键盘</h1>
+  <div class="p-en">UGREEN Custom Mechanical Keyboard</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>键鼠外设</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>对轴体声音、DIY 客制化与怀旧情怀有高要求的发烧友</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>以复古磁带随身听与博朗工业音响为灵感，打造的 A98 配列 Gasket 静音结构模块化客制化机械键盘。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>“音乐，最治愈人心”——将经典磁带机视觉语言转化为右侧交互模块：内嵌自定义 TFT 屏显、精密滚花铝合金音量大滚轮与防尘装饰件。</li><li>配备极具机械手感的双系统（Win/Mac）及三模滑动推杆，并巧妙隐藏 2.4G 磁吸收纳舱与金属铭牌。</li><li>支持全键热插拔、Gasket 静音消音棉结构与航插线连接，实现听觉、触觉与视觉的三重治愈体验。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">A98 配列 / Gasket 结构 · 自定义屏显 + 金属滚轮 · 模块化滑动开关</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#E4DEC9"></div>
+                 <div class="sw-n">复古米灰</div><div class="sw-h">#E4DEC9</div></div><div class="sw"><div class="chip" style="background:#889B87"></div>
+                 <div class="sw-n">机能军绿</div><div class="sw-h">#889B87</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>高级工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/ugreen-keyboard-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-keyboard-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-keyboard-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-keyboard-4.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">UGREEN 绿联</span><span class="p-idx">PROJECT 04 / 12</span></div>
+  <h1 class="p-title">CD354 磁带机 65W 氮化镓充电头</h1>
+  <div class="p-en">UGREEN Cassette 65W GaN Charger</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>数码快充</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>喜爱复古潮玩与桌搭文化的年轻数码消费者</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>“是情怀，亦是浪漫”——将 80/90 年代经典卡带随身听浓缩于 65W 氮化镓快充方盒之中。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>打破传统充电头冰冷的工具属性，正面打造透明卡带视窗与“YOU NEED SOME POWER / MEGA BASS”怀旧丝印细节。</li><li>底部融入复古扬声器微孔阵列，侧面点缀圆环 65W 功率标识，插上双色定制充电线宛如为随身听插入磁带与耳机。</li><li>紧凑型高功率密度堆叠，支持双 USB-C + USB-A 三口盲插 65W 快充，兼顾桌面摆件观赏性与差旅便携性。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">65W GaN 氮化镓三口快充 · 复古卡带透明视窗 · 多配色插头趣味搭配</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#F3EFE6"></div>
+                 <div class="sw-n">暖白鎏金</div><div class="sw-h">#F3EFE6</div></div><div class="sw"><div class="chip" style="background:#F1ECE2"></div>
+                 <div class="sw-n">复古丹红</div><div class="sw-h">#F1ECE2</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>高级工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/ugreen-cassette-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-cassette-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-cassette-3.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">UGREEN 绿联</span><span class="p-idx">PROJECT 05 / 12</span></div>
+  <h1 class="p-title">ICE 冰块 65W 氮化镓充电头</h1>
+  <div class="p-en">UGREEN ICE 65W GaN Charger</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>数码快充</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>偏爱极简通透质感与清冷科技美学的数码用户</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>以晶莹剔透的冰块为造型意象，通过双层注塑透明外壳与雾面内核，呈现清凉悬浮的视觉奇观。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>外层采用高透光 PC 材质精准倒角，内层包裹柔和冰蓝雾面主体，光线穿过外壳产生类似天然冰块的折射光晕。</li><li>将“65W”功率数字转化为大尺度立体浮雕嵌入内壳表面，克制而富有张力，极大提升货架与桌面识别度。</li><li>温润的视觉降温体验巧妙对冲高功率快充的“发热”心理联想，实现感官与功能的绝妙平衡。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">双层透明注塑工艺 · 65W 立体浮雕标识 · 极简几何冰块形态</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#D6E4F0"></div>
+                 <div class="sw-n">晶透冰蓝</div><div class="sw-h">#D6E4F0</div></div><div class="sw"><div class="chip" style="background:#E6ECEF"></div>
+                 <div class="sw-n">极光凝霜</div><div class="sw-h">#E6ECEF</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>高级工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/ugreen-ice-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-ice-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/ugreen-ice-3.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">MLOVE</span><span class="p-idx">PROJECT 06 / 12</span></div>
+  <h1 class="p-title">MLOVE 便携挂饰小音箱</h1>
+  <div class="p-en">MLOVE Pendant Portable Speaker</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>潮玩生活</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>喜欢随身佩戴、愿意为配饰与个性化买单的年轻用户，通勤 / 出街 / 旅行场景</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>把便携音箱做成可以佩戴的配饰：掌心体积搭配挂绳与金属挂扣，可挂包、挂裤链随身携带；前面板磁吸可拆卸，用户能按心情与穿搭替换不同图案面板，让一台设备拥有多种外观。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>以“配饰化”反推体量：机身压到掌心尺度，顶部设挂绳孔并配金属挂扣，兼顾悬挂稳定与握持手感，弱化“电子设备”的工具感。</li><li>磁吸可换面板作为核心交互：面板与机身磁吸对位，免工具拆换，用户可按心情替换花卉、流体渐变等不同风格面板，形成产品个性延展与二次消费点。</li><li>CMF 与图案体系化：机身用明快撞色塑料件搭配织物网布发声面，面板统一为一套可延展的丝印图案语言，支持多配色、多主题成系列迭代。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">掌心便携 / 挂绳 + 金属挂扣 · 磁吸拆卸可换面板 · 织物网布发声面 / 撞色 CMF</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#F2C14E"></div>
+                 <div class="sw-n">柠檬黄 · 蓝绳</div><div class="sw-h">#F2C14E</div></div><div class="sw"><div class="chip" style="background:#F6E3A1"></div>
+                 <div class="sw-n">奶油白 · 花色面</div><div class="sw-h">#F6E3A1</div></div><div class="sw"><div class="chip" style="background:#BFD8DE"></div>
+                 <div class="sw-n">冰川蓝 · 流体面</div><div class="sw-h">#BFD8DE</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>外观设计 / CMF 与结构落地</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2026</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/s2608-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/s2608-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/s2608-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/s2608-4.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/s2608-5.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/s2608-6.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">MEMORY PICKER</span><span class="p-idx">PROJECT 07 / 12</span></div>
+  <h1 class="p-title">MEMORY PICKER 复古视频音箱系列</h1>
+  <div class="p-en">MEMORY PICKER — POKET / CLASSIC</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>生活家电</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>偏爱复古数码美学、重视桌面情绪价值的年轻用户</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>以复古录像机与点唱机为原型的系列化视频音箱：掀盖屏幕 + 复古麦克风 + 实体按键，把“点歌”的仪式感带回桌面。POKET 掌上翻盖款与 CLASSIC 桌面款共用一套家族化设计语言。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>系列化尺寸策略：同一套圆角机身、顶部掀盖与圆形发声网语言，衍生出 POKET 掌上款与 CLASSIC 桌面款，小尺寸负责随身与近场聆听，大一号负责桌面主位。</li><li>复古交互移植：掀盖内是像素动画屏幕，外配独立麦克风、黄色主按键与红色十字键，把老式随身听和游戏手柄的操作记忆搬进音箱。</li><li>CMF 克制统一：奶油白哑光机身 + 米色织物网罩，红色只在按键与标志处点缀，弱化科技感、强化“旧物新品”的温度感。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">双尺寸系列 / POKET · CLASSIC · 掀盖屏幕 + 复古麦克风交互 · 奶油白哑光 / 织物网罩 CMF</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#EFE7DA"></div>
+                 <div class="sw-n">奶油白</div><div class="sw-h">#EFE7DA</div></div><div class="sw"><div class="chip" style="background:#E3D6C2"></div>
+                 <div class="sw-n">燕麦米</div><div class="sw-h">#E3D6C2</div></div><div class="sw"><div class="chip" style="background:#2F2F2F"></div>
+                 <div class="sw-n">暗夜黑</div><div class="sw-h">#2F2F2F</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>外观设计 / 交互与 CMF 落地</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2025</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/retro-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-4.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-5.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-6.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-7.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-8.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-9.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-10.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/retro-11.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">SUPOR 苏泊尔</span><span class="p-idx">PROJECT 08 / 12</span></div>
+  <h1 class="p-title">柱状极简创新破壁机</h1>
+  <div class="p-en">SUPOR Concentric Circles Blender</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>生活家电</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>25–35 岁年轻家庭，现代简约一字/L型紧凑厨房</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>“双圆碰撞，穿梭时空”——以建筑感双圆柱相交几何与旋转开盖结构，重构传统笨重破壁机的空间与使用体验。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>深入洞察狭小厨房痛点：传统破壁机底座笨重、玻璃热杯过重难提拉清洗、噪音大且难以收纳。</li><li>创新采用“左侧金属旋转立柱 + 主体玻璃杯”的双圆穿插形态，上盖可沿立柱平滑旋转开启，单手即可轻松取放杯体。</li><li>隐藏式 LED 触控屏与极简纯白/银灰阳极氧化质感融为一体，弱化厨房工具感，契合现代极简家居美学。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">双圆穿插极简架构 · 旋转轴平滑开盖结构 · 低噪紧凑 / 易拆洗设计</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#EAEFF4"></div>
+                 <div class="sw-n">冰川银白</div><div class="sw-h">#EAEFF4</div></div><div class="sw"><div class="chip" style="background:#CFDCEB"></div>
+                 <div class="sw-n">雾凇灰蓝</div><div class="sw-h">#CFDCEB</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/supor-blender-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/supor-blender-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/supor-blender-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/supor-blender-4.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">OPPLE 欧普照明</span><span class="p-idx">PROJECT 09 / 12</span></div>
+  <h1 class="p-title">拥抱式儿童教育护眼台灯</h1>
+  <div class="p-en">OPPLE Companion Education Lamp</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>生活家电</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>6–17 岁学龄儿童及注重科学陪伴的家长</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>以“拥抱与呵护”为造型故事，打造集双翼护眼照明、AI 绘本点读摄像头与平板支架于一体的智能学习伙伴。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>灯头提取“张开双臂拥抱”的柔和弧线，左右双翼扩展均匀照明范围，颈部隐蔽嵌入 AI 摄像头支持绘本指读与远程作业辅导。</li><li>灯杆正面首创“类鼠标滚轮”阻尼旋钮：直接滑动无级调光，轻按即可切换色温调节模式，直观易懂、极具童趣。</li><li>底座设计微倾软胶按键与防滑凹槽，可稳固支撑手机或平板电脑，多角度适配在线网课与教辅 App 学习场景。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">拥抱式双翼广域护眼 · 内置 AI 点读摄像头 · 滚轮调光 / 底座平板支架</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#F6D776"></div>
+                 <div class="sw-n">暖阳鹅黄</div><div class="sw-h">#F6D776</div></div><div class="sw"><div class="chip" style="background:#B4DFD3"></div>
+                 <div class="sw-n">薄荷桃粉</div><div class="sw-h">#B4DFD3</div></div><div class="sw"><div class="chip" style="background:#F2F2EE"></div>
+                 <div class="sw-n">纯净象牙白</div><div class="sw-h">#F2F2EE</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/opple-lamp-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/opple-lamp-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/opple-lamp-3.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/opple-lamp-4.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">KAIBO</span><span class="p-idx">PROJECT 10 / 12</span></div>
+  <h1 class="p-title">可收纳把手 MINI 手持电熨斗</h1>
+  <div class="p-en">KAIBO Mini Rotatable Electric Iron</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>生活家电</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>95后女性，注重衣物精致打理与差旅收纳体验</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>针对竞品平烫握感差、把手难展开的痛点，创新“按压弹起 + 旋转收纳”把手机构，融合复古轻奢美学。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>解构使用前、中、后全链路行为痛点：通过顶部一键按压弹起并 90°/180° 旋转锁定，在“平烫模式”、“挂烫模式”与“极简收纳态”间无缝切换。</li><li>机身采用圆润复古烤漆曲面，搭配玫瑰金/电镀铬饰条、前侧清晰可视水位窗及防烫隔热底座，兼顾安全与高级感。</li><li>双美人尖不锈钢大烫板设计，轻松深入衣领与纽扣缝隙，一键蒸汽调档让精致熨烫毫不费力。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">按压弹起旋转把手 · 平烫 / 挂烫双模人机优化 · 可视水位窗 + 隔热托架</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#B7CEAD"></div>
+                 <div class="sw-n">清雅抹茶绿</div><div class="sw-h">#B7CEAD</div></div><div class="sw"><div class="chip" style="background:#F2EFEA"></div>
+                 <div class="sw-n">柔光珍珠白</div><div class="sw-h">#F2EFEA</div></div><div class="sw"><div class="chip" style="background:#F0DFD3"></div>
+                 <div class="sw-n">轻奢蜜桃粉</div><div class="sw-h">#F0DFD3</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/kaibo-iron-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/kaibo-iron-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/kaibo-iron-3.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">TISEED</span><span class="p-idx">PROJECT 11 / 12</span></div>
+  <h1 class="p-title">宇航员 AI 婴儿监视仪</h1>
+  <div class="p-en">TISEED Astronaut AI Baby Monitor</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>智能与母婴</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>欧美市场年轻父母、注重品质与育儿安全的新生代家庭</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>“每个孩子都有一个当宇航员的梦想”——以圆润亲和的宇航员头盔造型与模块化多场景支架，温暖守护宝宝成长。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>摒弃传统安防摄像头的冰冷监视感，用纯白亮面头盔与深邃曲面面罩塑造憨态可掬的宇航员形象，侧面点缀“VOLUME 04”趣味耳廓旋钮。</li><li>研发模块化伸缩夹持支架系统，支持旋转卡扣与快速夹紧，轻松适配墙壁挂装、婴儿床护栏夹持与桌面摆放三大育儿场景。</li><li>全机身大圆角无锐边安全处理，符合欧美母婴家居审美与严苛人机标准。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">宇航员情感化仿生造型 · 墙面/婴儿床/桌面三栖支架 · 欧美母婴安全圆润曲面</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#F4F5F7"></div>
+                 <div class="sw-n">太空星辰白</div><div class="sw-h">#F4F5F7</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/tiseed-monitor-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/tiseed-monitor-2.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/tiseed-monitor-3.jpg" alt="">
+</section>
+<section class="page proj">
+  <div class="p-top"><span class="brand">ASD 爱仕达</span><span class="p-idx">PROJECT 12 / 12</span></div>
+  <h1 class="p-title">亲子礼盒套系保温杯</h1>
+  <div class="p-en">ASD Parent-Child Thermos Set</div>
+  <div class="p-cols">
+    <div class="col-left">
+      <div class="lbl">关于项目<span class="lbl-en">About project</span><span class="lbl-line"></span></div>
+      <div class="kv"><dt>类别</dt><dd>智能与母婴</dd></div>
+      <div class="kv"><dt>目标用户</dt><dd>28–38 岁年轻父母与 3–6 岁儿童三口之家</dd></div>
+      <div class="kv"><dt>设计需求</dt><dd>围绕“礼盒 · 惊喜 · 亲情保温”理念，为三口之家打造的室内外无缝衔接亲子保温杯套系。</dd></div>
+      <div class="lbl mt">设计策略<span class="lbl-en">Design strategy</span><span class="lbl-line"></span></div>
+      <ul class="strat"><li>差异化人机杯盖设计：针对儿童与母亲的高频单手饮水习惯配置一键弹盖结构，为父亲配置简约稳重的旋盖结构。</li><li>统一柔和的几何瓶身比例与温润触感漆面，通过色彩梯度与专属丝印建立紧密的家庭情感联结。</li><li>定制仪式感礼盒包装，精准切入家庭自用与节庆礼品双场景。</li></ul>
+    </div>
+    <div class="col-right">
+      <div class="lbl">规格<span class="lbl-en">Specification</span><span class="lbl-line"></span></div>
+      <div class="specs">一家三口差异化杯盖 · 温润亲肤防滑漆面 · 家庭礼盒套系化视觉</div>
+      <div class="lbl mt">CMF 配色<span class="lbl-en">Color / Material / Finish</span><span class="lbl-line"></span></div>
+      <div class="sws"><div class="sw"><div class="chip" style="background:#E8D5C4"></div>
+                 <div class="sw-n">暖家庭套系</div><div class="sw-h">#E8D5C4</div></div></div>
+      <div class="kv mt2"><dt>职责</dt><dd>工业设计师</dd></div>
+    </div>
+  </div>
+  <div class="p-foot"><span>2024</span><span>COLD · DESIGN</span></div>
+</section>
+<section class="page slide">
+  <img src="images/asd-thermos-1.jpg" alt="">
+</section>
+<section class="page slide">
+  <img src="images/asd-thermos-2.jpg" alt="">
+</section></body></html>
